@@ -292,7 +292,7 @@ let tab='today',V=today(),page=null,calM=V.slice(0,7),calSel=null,manI=-1,period
 /* ---------- storage ---------- */
 let db=null,base=null,dbReady=false,dirty=new Set(),tmr;
 function save(keys){
-  SIc=null;
+  SIc=null;MPc=null;
   try{localStorage.setItem(K,JSON.stringify({S,L}))}catch(e){}
   keys.forEach(k=>dirty.add(k));clearTimeout(tmr);tmr=setTimeout(flush,700);
 }
@@ -489,6 +489,7 @@ function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clea
 function celebrate(r,d){
   try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
   let m=r.why?tr(`'${r.why}'에게 한 표 ✓`,`A vote for '${r.why}' ✓`):tr(`${r.name} 완료 ✓`,`${r.name} done ✓`);
+  const go=goalOf(r);if(go&&go.s.t&&!r.why){MPc=null;const sp=subPct(go.s);m=tr(`🎯 '${go.s.t}' 칸 +1 · 지금까지 ${SCn}번 (${sp}%)`,`🎯 '${go.s.t}' +1 · ${SCn} so far (${sp}%)`)}
   const req=required(d);
   if(d===today()&&req.length&&req.every(x=>isDone(x,d))){m=tr('오늘 루틴 다 끝! 🎉','All done for today! 🎉');burst()}
   toast(m);
@@ -540,6 +541,30 @@ function drawPlayer(){
   <p class="mute" style="margin:14px 0 0">${nx?tr(`다음: ${esc(nx.name)}`,`Next: ${esc(nx.name)}`):tr('마지막 루틴이야','Last one')}</p>
   <button class="small" data-a="close" style="margin-top:12px">${tr('그만하기','Stop')}</button></div>`);
 }
+let MPc=null;
+function subPct(s){
+  if(s.done)return 100;
+  const rs=(s.rids||[]).map(id=>S.routines.find(r=>r.id===id)).filter(Boolean);
+  if(!rs.length)return 0;
+  const t=today(),endY=add(S.start,364);let full=0,dn=0;
+  for(const r of rs){
+    if(r.freq==='weekly'){let w=monday(S.start);while(w<=endY){full+=r.per;if(w<=t)dn+=Math.min(weekCnt(r,w),r.per);w=add(w,7)}continue}
+    for(let d=S.start;d<=endY;d=add(d,1)){if(!applies(r,d))continue;full++;if(d<=t&&isDone(r,d))dn++}
+  }
+  SCn=dn;const p=full?Math.min(100,dn/full*100):0;
+  return p<10?Math.round(p*10)/10:Math.round(p);
+}
+let SCn=0;
+function manPcts(){
+  if(MPc)return MPc;
+  const subs=S.mandala.mains.map(g=>g.subs.map(subPct));
+  const mains=S.mandala.mains.map((g,i)=>{if(g.done)return 100;const p=subs[i].reduce((a,b)=>a+b,0)/8;return p<10?Math.round(p*10)/10:Math.round(p)});
+  return MPc={subs,mains};
+}
+function goalOf(r){
+  const M=S.mandala;for(let i=0;i<8;i++)for(let j=0;j<8;j++){const s=M.mains[i].subs[j];if((s.rids||[]).includes(r.id))return{i,j,s,g:M.mains[i]}}
+  return null;
+}
 function yearPct(){
   let tot=0,dn=0,d=S.start;const t=today(),endY=add(S.start,364);
   while(d<=t&&d<=endY){
@@ -588,7 +613,7 @@ function rtRow(r,d,compact){
     const arr=lg(d).r[r.id]||[];wide=r.slots.length>1;
     ctl=r.slots.map((s,k)=>`<button class="cb ${arr[k]?'on':''}" data-a="chk" data-x="${r.id}" data-y="${k}" data-z="${d}" aria-pressed="${!!arr[k]}" aria-label="${esc(r.name)} ${esc(s||'완료')}">${arr[k]?'✓':esc(s)}</button>`).join('');
   }
-  const sub=[r.kind==='avoid'&&d<=today()?(failed(r,d)?tr('오늘은 실패','Slipped today'):tr(`${cleanDays(r,d)}일째 참는 중`,`${cleanDays(r,d)} days strong`)):'',daysTxt(r)+(r.freq==='weekly'?` · ${tr('이번 주','this week')} ${weekCnt(r,d)}/${r.per}`:''),r.cat&&esc(catN(r.cat)),r.end&&tr(`${r.end.slice(5).replace('-','/')}까지`,`until ${r.end.slice(5).replace('-','/')}`)].filter(Boolean).join(' · ');
+  const sub=[r.kind==='avoid'&&d<=today()?(failed(r,d)?tr('오늘은 실패','Slipped today'):tr(`${cleanDays(r,d)}일째 참는 중`,`${cleanDays(r,d)} days strong`)):'',daysTxt(r)+(r.freq==='weekly'?` · ${tr('이번 주','this week')} ${weekCnt(r,d)}/${r.per}`:''),r.cat&&esc(catN(r.cat)),(()=>{const go=goalOf(r);return go&&go.s.t?`🎯 ${esc(go.s.t)}`:''})(),r.end&&tr(`${r.end.slice(5).replace('-','/')}까지`,`until ${r.end.slice(5).replace('-','/')}`)].filter(Boolean).join(' · ');
   const name=reorder&&!compact?`<div class="nm"><span>${esc(r.name)}</span><small>${sub}</small></div><button class="ic" data-a="mv" data-x="${i}" data-y="-1" aria-label="위로">▲</button><button class="ic" data-a="mv" data-x="${i}" data-y="1" aria-label="아래로">▼</button>`
     :compact?`<div class="nm"><span>${esc(r.name)}</span><small>${sub}</small></div>`
     :`<button class="nm" data-a="editR" data-x="${r.id}"><span>${esc(r.name)}</span><small>${sub}</small></button>`;
@@ -636,7 +661,7 @@ function vToday(){
   const cats=[...new Set(S.routines.filter(r=>!r.arch).map(r=>r.cat).filter(Boolean))];
   return`<div class="dbar"><button class="ic" data-a="day" data-x="-1" aria-label="이전 날">‹</button><div class="d"><b>${fmt(V)}</b><span class="mute">${V===t?'오늘':V<t?'지난 날 · 기록 수정 가능':'앞으로의 날'}</span></div><button class="ic" data-a="day" data-x="1" aria-label="다음 날">›</button></div>
   ${V!==t?`<p style="text-align:center;margin:-4px 0 12px"><button class="small" data-a="day" data-x="0">오늘로 돌아가기</button></p>`:''}
-  <div class="card"><div class="stats"><div><b>${dn}/${a.length}</b><span class="mute">오늘 완료</span></div><div><b>🔥${streak()}${tr('일','d')}</b><span class="mute">연속 달성</span>${SI().bank?`<span class="shd" title="${tr('방어권','Streak shields')}">${'🛡️'.repeat(SI().bank)}</span>`:''}</div><div><b>${y.pct}%</b><span class="mute">1년 수행률</span></div></div><div class="prog"><i style="width:${pc}%"></i></div></div>
+  <div class="card" style="position:relative"><button class="ic xs shbtn" data-a="shareCard" aria-label="${tr('오늘 결산 카드','Share today card')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6"/></svg></button><div class="stats"><div><b>${dn}/${a.length}</b><span class="mute">오늘 완료</span></div><div><b>🔥${streak()}${tr('일','d')}</b><span class="mute">연속 달성</span>${SI().bank?`<span class="shd" title="${tr('방어권','Streak shields')}">${'🛡️'.repeat(SI().bank)}</span>`:''}</div><div><b>${y.pct}%</b><span class="mute">1년 수행률</span></div></div><div class="prog"><i style="width:${pc}%"></i></div>${a.length&&dn===a.length?`<button class="btn" style="width:100%;margin-top:12px" data-a="shareCard">${tr('🎉 오늘 다 끝! 결산 카드 만들기','🎉 All done! Make today\'s card')}</button>`:''}</div>
   <div class="card ${rest?'rest':''}"><div class="row"><h2 class="sp" style="margin:0">${rest?'휴식일 · 쉬어도 연속 안 끊겨':'루틴'}</h2>
   ${reorder?`<button class="small" data-a="reorder" style="background:var(--acc);color:#fff">완료</button>`:`${rest?`<button class="small" data-a="rest" data-z="${V}">휴식 취소</button>`:''}<button class="ic xs" data-a="rMenu" aria-label="${tr('루틴 메뉴','Routine menu')}" style="color:var(--ink);font-size:20px">⋯</button>
   <button class="small" data-a="addR" style="background:var(--acc);color:#fff">+ 추가</button>`}</div>
@@ -715,27 +740,91 @@ function vStats(){
   <div class="card"><h2>${tr('최근 30일 기분','Mood, last 30 days')}</h2><div class="mbars">${MOODS.map((m,i)=>`<div><span class="mb" style="height:${moodC[i]/mMax*70}px"></span><b>${moodC[i]}</b><span style="font-size:22px">${m}</span></div>`).join('')}</div></div>
   ${rcards||'<p class="mute">루틴을 만들면 여기에 루틴별 통계가 나와.</p>'}`;
 }
+let CT='acc';try{CT=localStorage.getItem(K+'-ct')||'acc'}catch(e){}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function fitTxt(x,t,w){if(x.measureText(t).width<=w)return t;while(t.length&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
+function drawCard(d){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const FF='Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif',F=(w,s)=>`${w} ${s}px ${FF}`;
+  const acc=S.set.acc||'#3554e8',dark=CT==='dark',light=CT==='light';
+  const fg=light?'#14161b':'#fff',sub=light?'#6b7280':'rgba(255,255,255,.75)';
+  let g=x.createLinearGradient(0,0,W,H);
+  if(dark){g.addColorStop(0,'#1b1f2a');g.addColorStop(1,'#07080b')}else if(light){g.addColorStop(0,'#f6f7fb');g.addColorStop(1,'#e8ebf4')}else{g.addColorStop(0,acc);g.addColorStop(1,'#0b0d14')}
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(!light){x.globalAlpha=.18;x.fillStyle=acc;x.beginPath();x.arc(W-80,140,320,0,7);x.fill();x.globalAlpha=1}
+  const a=required(d),dn=a.filter(r=>isDone(r,d)).length,pc=a.length?Math.round(dn/a.length*100):0,gl=lg(d),y=yearPct();
+  x.textBaseline='alphabetic';x.fillStyle=sub;x.font=F(600,40);x.fillText(fmt(d),90,170);
+  x.fillStyle=fg;x.font=F(800,84);x.fillText(tr('오늘의 루틴','My day'),90,270);
+  // ring
+  const cx=W/2,cy=540,R0=190;x.lineWidth=42;x.lineCap='round';
+  x.strokeStyle=light?'#dfe3ec':'rgba(255,255,255,.16)';x.beginPath();x.arc(cx,cy,R0,0,7);x.stroke();
+  if(pc){x.strokeStyle=light?acc:'#fff';x.beginPath();x.arc(cx,cy,R0,-Math.PI/2,-Math.PI/2+Math.PI*2*pc/100);x.stroke()}
+  x.textAlign='center';x.fillStyle=fg;x.font=F(800,120);x.fillText(pc+'%',cx,cy+38);
+  x.fillStyle=sub;x.font=F(600,38);x.fillText(tr(`${dn}/${a.length} 완료`,`${dn}/${a.length} done`),cx,cy+100);
+  // stats
+  const st=[[`🔥 ${streak()}${tr('일','d')}`,tr('연속 달성','Streak')],[`${y.pct}%`,tr('1년 수행률','Yearly')],[gl.mood!=null?MOODS[gl.mood]:'—',tr('기분','Mood')]];
+  st.forEach(([v,l],i)=>{const X=90+i*300+150;x.fillStyle=fg;x.font=F(800,60);x.fillText(v,X,850);x.fillStyle=sub;x.font=F(600,32);x.fillText(l,X,898)});
+  x.textAlign='left';
+  // list panel
+  const list0=a.slice(0,6),PY=950,PH=Math.max(180,list0.length*72+(a.length>6?110:60));x.fillStyle=light?'#fff':'rgba(255,255,255,.1)';rr(x,70,PY,W-140,PH,40);x.fill();
+  const list=a.slice(0,6),more=a.length-list.length;
+  list.forEach((r,i)=>{const Y=PY+76+i*72,ok=isDone(r,d);
+    x.fillStyle=ok?(light?acc:'#fff'):'transparent';x.strokeStyle=light?(ok?acc:'#cfd4de'):'rgba(255,255,255,.55)';x.lineWidth=5;x.beginPath();x.arc(140,Y-14,24,0,7);ok?x.fill():x.stroke();
+    if(ok){x.strokeStyle=light?'#fff':acc;x.lineWidth=6;x.beginPath();x.moveTo(128,Y-14);x.lineTo(137,Y-4);x.lineTo(153,Y-24);x.stroke()}
+    x.fillStyle=ok?fg:sub;x.font=F(ok?700:500,42);x.fillText(fitTxt(x,`${icoTxt(r)?icoTxt(r)+'  ':''}${r.name}`,W-320),190,Y);
+    if(r.kind==='count'){x.textAlign='right';x.fillStyle=sub;x.font=F(600,34);x.fillText(`${val(r,d)}/${r.target}${un(r.unit)}`,W-120,Y);x.textAlign='left'}});
+  if(!list.length){x.fillStyle=sub;x.font=F(500,40);x.fillText(tr('오늘은 쉬는 날','A day off'),140,PY+100)}
+  if(more>0){x.fillStyle=sub;x.font=F(600,34);x.fillText(tr(`+ ${more}개 더`,`+ ${more} more`),140,PY+PH-40)}
+  // note
+  let NY=PY+PH+96;
+  if(gl.note){x.fillStyle=fg;x.font=F(600,44);x.fillText(fitTxt(x,`“${gl.note}”`,W-180),90,NY);NY+=90}
+  const gs=a.map(goalOf).filter(Boolean).filter((v,i,arr)=>v.s.t&&arr.findIndex(o=>o.s===v.s)===i).slice(0,3);
+  if(gs.length&&NY<1700){MPc=null;x.fillStyle=sub;x.font=F(600,34);x.fillText(tr(`🎯 ${S.mandala.year||'올해'} 목표`,`🎯 ${S.mandala.year||'Year'} goals`),90,NY);NY+=64;
+    gs.forEach(o=>{if(NY>1770)return;const p=subPct(o.s);x.fillStyle=fg;x.font=F(700,38);x.fillText(fitTxt(x,o.s.t,380),90,NY);x.fillStyle=light?'#dfe3ec':'rgba(255,255,255,.18)';rr(x,500,NY-24,380,18,9);x.fill();x.fillStyle=o.g.c;rr(x,500,NY-24,Math.max(18,380*p/100),18,9);x.fill();x.textAlign='right';x.fillStyle=fg;x.font=F(700,34);x.fillText(p+'%',W-90,NY);x.textAlign='left';NY+=62})}
+  x.fillStyle=sub;x.font=F(700,34);x.fillText(tr('데일리 루틴','Daily Routine'),90,1850);x.textAlign='right';x.font=F(500,28);x.fillText('dragonchan-dev.github.io/daily-routine',W-90,1850);
+  return c;
+}
+function cardSheet(){
+  const c=drawCard(V),u=c.toDataURL('image/png');
+  sheet(`<h2 style="font-size:18px">${tr('오늘 결산 카드','Today card')}</h2><img class="cardimg" src="${u}" alt="${tr('오늘 결산 카드 미리보기','Today card preview')}">
+  <div class="seg" style="display:grid;grid-template-columns:repeat(3,1fr);width:100%">${[['acc',tr('강조색','Accent')],['dark',tr('어둡게','Dark')],['light',tr('밝게','Light')]].map(([k,l])=>`<button class="${CT===k?'on':''}" data-a="cardT" data-x="${k}">${l}</button>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn g sp" data-a="cardSave">${tr('이미지 저장','Save image')}</button><button class="btn sp" data-a="cardShare">${tr('공유하기','Share')}</button></div>`);
+}
+function cardBlob(){return new Promise(res=>drawCard(V).toBlob(res,'image/png'))}
+function cardDl(b){const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=`daily-routine-${V}.png`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function manLinks(g,ps){
+  const rows=g.subs.map((s,j)=>{const rs=(s.rids||[]).map(id=>S.routines.find(r=>r.id===id)).filter(Boolean);if(!s.t&&!rs.length)return'';
+    return`<button class="ml" data-a="mEdit" data-x="${manI}" data-y="${j}"><span class="row"><b class="sp">${s.done?'✓ ':''}${esc(s.t)||tr('세부 목표','Sub-goal')}</b><b>${ps[j]}%</b></span><span class="prog" style="height:6px;margin-top:6px"><i style="width:${ps[j]}%;background:${g.c}"></i></span><span class="mute">${rs.length?rs.map(r=>`${esc(icoTxt(r))} ${esc(r.name)}`).join(' · '):tr('연결된 루틴 없음 · 눌러서 연결','No routines linked · tap to link')}</span></button>`}).join('');
+  return`<div class="card"><h2>${tr('목표와 연결된 루틴','Linked routines')}</h2>${rows||`<p class="mute" style="margin:0">${tr('세부 목표 칸을 눌러서 루틴을 연결해봐.','Tap a sub-goal to link routines.')}</p>`}</div>`;
+}
+function manOverview(MP){
+  const M=S.mandala,list=M.mains.map((g,i)=>({g,i,p:MP.mains[i]})).filter(x=>x.g.t);
+  if(!list.length)return'';
+  return`<div class="card"><h2>${tr('목표별 진행','Progress by goal')}</h2>${list.map(({g,i,p})=>`<button class="ml" data-a="mOpen" data-x="${i}"><span class="row"><i class="dot" style="background:${g.c}"></i><b class="sp">${g.done?'★ ':''}${esc(g.t)}</b><b>${p}%</b></span><span class="prog" style="height:6px;margin-top:6px"><i style="width:${p}%;background:${g.c}"></i></span></button>`).join('')}
+  <p class="mute" style="margin:8px 0 0">${tr('% = 연결한 루틴을 1년 동안 해야 할 횟수 중 지금까지 한 횟수','% = linked routine check-ins so far out of the whole year')}</p></div>`;
+}
 function shade(c,k){return`color-mix(in srgb,${c} ${85-k*7}%,#fff)`}
 function vMan(){
-  const M=S.mandala,y=yearPct();
+  const M=S.mandala,y=yearPct(),MP=manPcts();
   let grid='';
   if(manI<0){
     const order=[0,1,2,7,-1,3,6,5,4];
     grid=order.map(i=>{
       if(i<0)return`<button data-a="mEdit" data-x="-1" style="background:var(--ink);color:var(--bg);font-size:26px;font-weight:800">${esc(M.year)||'목표'}</button>`;
       const g=M.mains[i],sd=g.subs.filter(s=>s.done).length;
-      return`<button data-a="mOpen" data-x="${i}" style="${g.done?`background:#fff;color:#111;border:3px solid ${g.c};box-shadow:0 0 0 3px color-mix(in srgb,${g.c} 30%,transparent)`:`background:${g.c};color:#fff`}">${g.done?`<span style="font-size:11px;font-weight:800;color:${g.c}">★ 달성</span><br>`:''}<span style="font-weight:700">${esc(g.t)||'메인 목표'}</span><br><span style="font-size:11px;opacity:.85">${sd}/8</span></button>`;
+      return`<button data-a="mOpen" data-x="${i}" style="${g.done?`background:#fff;color:#111;border:3px solid ${g.c};box-shadow:0 0 0 3px color-mix(in srgb,${g.c} 30%,transparent)`:`background:${g.c};color:#fff`}">${g.done?`<span style="font-size:11px;font-weight:800;color:${g.c}">★ 달성</span><br>`:''}<span style="font-weight:700">${esc(g.t)||'메인 목표'}</span><br><span style="font-size:11px;opacity:.85">${sd}/8 · ${MP.mains[i]}%</span>${g.done?'':`<i class="mfill" style="height:${MP.mains[i]}%"></i>`}</button>`;
     }).join('');
   }else{
     const g=M.mains[manI],order=[0,1,2,7,-1,3,6,5,4];
     grid=order.map(j=>{
       if(j<0)return`<button data-a="mEdit" data-x="${manI}" data-y="-1" style="${g.done?`background:#fff;color:#111;border:3px solid ${g.c}`:`background:${g.c};color:#fff`};font-weight:800">${esc(g.t)||'메인 목표'}${g.done?'<br><span style="font-size:11px">★ 달성</span>':''}</button>`;
       const s=g.subs[j];
-      return`<button data-a="mEdit" data-x="${manI}" data-y="${j}" style="${s.done?`background:#fff;color:#111;border:2px solid ${g.c}`:`background:${shade(g.c,j)};color:#fff`}">${s.done?`<span style="color:${g.c};font-weight:800">✓</span> `:''}${esc(s.t)||'세부 목표'}</button>`;
+      return`<button data-a="mEdit" data-x="${manI}" data-y="${j}" style="${s.done?`background:#fff;color:#111;border:2px solid ${g.c}`:`background:${shade(g.c,j)};color:#fff`}">${s.done?`<span style="color:${g.c};font-weight:800">✓</span> `:''}${esc(s.t)||'세부 목표'}${(s.rids||[]).length&&!s.done?`<br><span style="font-size:11px;opacity:.9">🔗${s.rids.length} · ${MP.subs[manI][j]}%</span><i class="mfill" style="height:${MP.subs[manI][j]}%"></i>`:''}</button>`;
     }).join('');
   }
   return`<div class="card"><div class="row" style="margin-bottom:10px">${manI>=0?'<button class="small" data-a="mOpen" data-x="-1">‹ 전체</button>':''}<h2 class="sp" style="margin:0">${manI<0?'만다라트 · 1년 계획':'세부 목표 8개'}</h2></div>
-  <div class="mg">${grid}</div><p class="mute" style="margin:10px 0 0">${manI<0?'가운데는 연도, 칸을 누르면 세부 목표로 들어가. 세부 8개를 다 끝내면 메인이 자동 달성돼.':'칸을 눌러서 내용을 쓰고 완료 체크해봐. 완료하면 흰색이 돼.'}</p></div>
+  <div class="mg">${grid}</div><p class="mute" style="margin:10px 0 0">${manI<0?'가운데는 연도, 칸을 누르면 세부 목표로 들어가. 세부 8개를 다 끝내면 메인이 자동 달성돼.':tr('칸을 눌러서 내용을 쓰고 루틴을 연결해봐. 루틴을 체크할 때마다 칸이 아래부터 채워져.','Tap a cell to write it and link routines. Each check fills the cell from the bottom.')}</p></div>
+  ${manI>=0?manLinks(M.mains[manI],MP.subs[manI]):manOverview(MP)}
   <div class="card"><h2>1년 수행률</h2><div class="row"><b style="font-size:40px;letter-spacing:-.03em">${y.pct}%</b><span class="mute sp">${tr(`시작일 ${S.start.replace(/-/g,'.')}부터 ${y.day}일째 · 완료 ${y.dn} / 해야 할 ${y.tot}`,`Day ${y.day} since ${S.start.replace(/-/g,'.')} · done ${y.dn} of ${y.tot}`)}</span></div><div class="prog"><i style="width:${y.pct}%"></i></div><div class="prog" style="height:6px"><i style="width:${y.day/365*100}%;background:var(--acc)"></i></div><p class="mute" style="margin:6px 0 0">초록 = 수행률, 파랑 = 1년 중 지나간 기간</p></div>`;
 }
 function vBody(){
@@ -810,7 +899,7 @@ function vSet(){
   <div class="card"><h2>테스트 모드 · 날짜 바꿔보기</h2><p class="mute" style="margin:0 0 8px">${tr(`앱의 '오늘'을 앞뒤로 옮겨서 테스트해봐. 지금 ${st.off>0?'+':''}${st.off}일`,`Shift the app's 'today' to test. Now ${st.off>0?'+':''}${st.off} days`)} (${today()})</p><div class="row" style="flex-wrap:wrap"><button class="chip" data-a="off" data-x="-7">−7일</button><button class="chip" data-a="off" data-x="-1">−1일</button><button class="chip" data-a="off" data-x="1">+1일</button><button class="chip" data-a="off" data-x="7">+7일</button><button class="chip" data-a="off" data-x="0">원래대로</button></div></div>`;
 }
 function render(){
-  SIc=null;
+  SIc=null;MPc=null;
   loadIcons(page==='set');
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',!page&&b.dataset.x===tab));
   $('#test').style.display=S.set.off?'inline':'none';
@@ -820,7 +909,7 @@ function render(){
 }
 
 /* ---------- sheets ---------- */
-let onYes=null,T=null,actx=null;
+let onYes=null,T=null,actx=null,mLk=[];
 function sheet(h){$('#sh').innerHTML=h;tx($('#sh'));$('#ov').classList.add('on')}
 function close(){$('#ov').classList.remove('on');onYes=null;if(T){clearInterval(T.iv);T=null}if(P){clearInterval(P.iv);P=null;try{speechSynthesis.cancel()}catch(e){}}}
 function ask(msg,fn,sub){onYes=fn;sheet(`<h2 style="font-size:18px">${esc(msg)}</h2>${sub?`<p class="mute" style="margin:0">${esc(sub)}</p>`:''}<div class="row" style="margin-top:16px"><button class="btn r sp" data-a="yes">YES</button><button class="btn g sp" data-a="close">NO</button></div>`)}
@@ -997,12 +1086,21 @@ const A={
     const g=M.mains[i],it=j<0?g:g.subs[j];
     sheet(`<h2 style="font-size:18px">${j<0?'메인 목표':'세부 목표'}</h2><label>내용</label><input id="me" value="${esc(it.t)}">
     ${j<0?`<label>색</label><div class="cols">${[...RAINBOW,'#14b8a6','#64748b'].map(c=>`<button class="${g.c===c?'on':''}" style="background:${c}" data-a="mCol" data-x="${i}" data-y="${c}" aria-label="색"></button>`).join('')}<input type="color" value="${g.c}" id="mc" style="width:44px;height:34px;padding:0;border:0" aria-label="직접 고르기"></div>`:''}
+    ${j>=0?(()=>{mLk=[...(it.rids||[])];const live=S.routines.filter(r=>!r.arch);return`<label>${tr('연결할 루틴','Link routines')}</label><p class="mute" style="margin:0 0 6px">${tr('체크할 때마다 이 칸이 채워져. 여러 개 고를 수 있어.','Each check fills this cell. Pick as many as you like.')}</p><div class="row" style="flex-wrap:wrap" id="mlk">${live.map(r=>{const o=goalOf(r);const other=o&&!(o.i===i&&o.j===j);return`<button class="chip ${mLk.includes(r.id)?'on':''}" data-a="mLink" data-x="${r.id}" aria-pressed="${mLk.includes(r.id)}">${esc(icoTxt(r))} ${esc(r.name)}${other?` <small style="opacity:.7">· ${esc(o.s.t||'')}</small>`:''}</button>`}).join('')||`<span class="mute">${tr('먼저 루틴을 만들어줘.','Make a routine first.')}</span>`}</div>`})():''}
     <label class="row" style="color:var(--ink);font-size:16px;margin-top:16px"><input type="checkbox" id="md" ${it.done?'checked':''} style="width:24px;height:24px"> 완료</label>
     <div class="row" style="margin-top:20px"><button class="btn g sp" data-a="close">취소</button><button class="btn sp" data-a="mSave" data-x="${i}" data-y="${j}">저장</button></div>`);return 1},
+  shareCard:()=>{cardSheet();return 1},
+  cardT:k=>{CT=k;try{localStorage.setItem(K+'-ct',k)}catch(e){}cardSheet();return 1},
+  cardSave:()=>{cardBlob().then(b=>{cardDl(b);toast(tr('이미지를 저장했어','Image saved'))});return 1},
+  cardShare:()=>{cardBlob().then(async b=>{const f=new File([b],`daily-routine-${V}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:tr('오늘의 루틴','My day')})}catch(e){}}
+    else{cardDl(b);toast(tr('공유가 안 되는 브라우저라 이미지로 저장했어','Sharing unsupported here, saved the image instead'))}});return 1},
+  mLink:id=>{const k=mLk.indexOf(id);if(k<0)mLk.push(id);else mLk.splice(k,1);document.querySelectorAll('#mlk [data-a=mLink]').forEach(b=>{const on=mLk.includes(b.dataset.x);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return 1},
   mCol:(i,c)=>{S.mandala.mains[+i].c=c;save(['core']);document.querySelectorAll('.cols button').forEach(b=>b.classList.toggle('on',b.dataset.y===c));$('#mc').value=c;return 1},
   mSave:(i,j)=>{i=+i;const M=S.mandala,t=$('#me').value;
     if(i<0)M.year=t;else{const g=M.mains[i];j=+j;const mc=$('#mc');if(mc)g.c=mc.value;
-      if(j<0){g.t=t;g.done=$('#md').checked}else{g.subs[j].t=t;g.subs[j].done=$('#md').checked;const all=g.subs.every(s=>s.done);if(all)g.done=true;else if(g.done&&!$('#md').checked)g.done=false}}
+      if(j<0){g.t=t;g.done=$('#md').checked}else{g.subs[j].t=t;g.subs[j].done=$('#md').checked;
+        M.mains.forEach(gg=>gg.subs.forEach(ss=>{if(ss!==g.subs[j]&&ss.rids)ss.rids=ss.rids.filter(id=>!mLk.includes(id))}));g.subs[j].rids=[...mLk];const all=g.subs.every(s=>s.done);if(all)g.done=true;else if(g.done&&!$('#md').checked)g.done=false}}
     save(['core']);close()},
   bSave:()=>{const t=today(),B=S.body,v=id=>{const n=parseFloat($(id).value);return isNaN(n)?undefined:n};
     B.h=$('#bh').value;B.tw=$('#btw').value;B.tm=$('#btm').value;const w=v('#bw'),m=v('#bm');
@@ -1167,8 +1265,12 @@ setTimeout(maybeOnb,600);
 }
 </script>
 <style>
+.shbtn{position:absolute;top:6px;right:6px}
+.cardimg{display:block;width:100%;max-width:300px;margin:0 auto 12px;border-radius:14px;box-shadow:0 6px 24px rgb(0 0 0/.18)}
+.mfill{position:absolute;left:0;right:0;bottom:0;background:rgb(255 255 255/.28);z-index:-1;pointer-events:none;transition:height .4s}
+.ml{display:block;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line)}.ml:first-of-type{border-top:0}.ml .mute{display:block;margin-top:4px;font-size:12px}.ml .prog{display:block}
 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.mg button{aspect-ratio:1;border-radius:12px;padding:6px;font-size:13px;line-height:1.25;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.mg button{position:relative;isolation:isolate;aspect-ratio:1;border-radius:12px;padding:6px;font-size:13px;line-height:1.25;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </body>
 </html>
