@@ -160,7 +160,7 @@ body.hasimg header{background:color-mix(in srgb,var(--bg) 82%,transparent);backd
 .burst{position:fixed;left:50%;top:45%;z-index:41;pointer-events:none}
 .burst i{position:absolute;width:10px;height:10px;border-radius:3px;animation:bst 1s ease-out forwards}
 @keyframes bst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
-.cb{position:relative;overflow:hidden}
+.cb{position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .cb.hold::after{content:'';position:absolute;inset:0;background:var(--ok);opacity:.55;transform-origin:bottom;animation:fillup .55s linear forwards}
 @keyframes fillup{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .cb.fl{min-width:64px;font-size:13px}.cb.bad{background:var(--bad);border-color:var(--bad);color:#fff;font-size:18px}
@@ -834,7 +834,7 @@ function drawForm(){
   ${F.kind==='avoid'?'':F.kind==='count'?`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px"><div><label style="margin-top:0">하루 목표</label><input id="ftg" inputmode="decimal" value="${F.target}"></div><div><label style="margin-top:0">단위</label><input id="fun" list="unitl" value="${esc(F.unit)}"><datalist id="unitl">${['회','개','분','쪽','km','잔','세트'].map(u=>`<option value="${u}">`).join('')}</datalist></div><div><label style="margin-top:0">한 번에 +</label><input id="fst" inputmode="decimal" value="${F.step}"></div></div>`
   :`<label>하루 체크 횟수</label><div class="row">${[1,2,3].map(k=>`<button class="chip ${n===k?'on':''}" data-a="fSlots" data-x="${k}">${tr(`${k}번`,`${k}×`)}</button>`).join('')}</div>
   ${n>1?`<div class="row" style="margin-top:8px">${F.slots.map((s,k)=>`<input class="fsl" data-k="${k}" value="${esc(s)}">`).join('')}</div>`:''}`}
-  <label>반복</label><div class="row" style="flex-wrap:wrap"><button class="chip ${F.freq==='daily'?'on':''}" data-a="fFreq" data-x="daily">매일</button><button class="chip ${F.freq==='days'?'on':''}" data-a="fFreq" data-x="days">요일 선택</button><button class="chip ${F.freq==='weekly'?'on':''}" data-a="fFreq" data-x="weekly">주 N회</button></div>
+  <label>반복</label><div class="row" style="flex-wrap:wrap"><button class="chip ${F.freq==='daily'?'on':''}" data-a="fFreq" data-x="daily">매일</button><button class="chip ${F.freq==='days'?'on':''}" data-a="fFreq" data-x="days">요일 선택</button>${F.kind==='avoid'?'':`<button class="chip ${F.freq==='weekly'?'on':''}" data-a="fFreq" data-x="weekly">주 N회</button>`}</div>
   ${F.freq==='days'?`<div class="wd" style="margin-top:8px">${[1,2,3,4,5,6,0].map(i=>`<button class="chip ${(F.days||[]).includes(i)?'on':''}" data-a="fDay" data-x="${i}">${wd(i)}</button>`).join('')}</div>`:''}
   ${F.freq==='weekly'?`<div class="row" style="flex-wrap:wrap;margin-top:8px">${[1,2,3,4,5,6].map(k=>`<button class="chip ${F.per===k?'on':''}" data-a="fPer" data-x="${k}">${tr(`주 ${k}회`,`${k}×/week`)}</button>`).join('')}</div><p class="mute" style="margin:6px 0 0">요일 상관없이 일주일에 정한 횟수만 채우면 돼. 안 한 날도 실패로 안 쳐.</p>`:''}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>타이머 (분 · 0이면 없음)</label><input id="ftm" inputmode="numeric" value="${F.timer||0}"></div><div><label>알림 시간 (선택)</label><input type="time" id="frm" value="${F.remind||''}"></div></div>
@@ -902,7 +902,7 @@ const A={
   fSlots:x=>{keepForm();const k=+x,def={1:[''],2:['아침','저녁'],3:['아침','점심','저녁']};F.slots=def[k];drawForm();return 1},
   fCol:x=>{keepForm();F.color=x;drawForm();return 1},
   fSave:()=>{keepForm();if(!F.name.trim()){$('#fn').focus();return 1}
-    if(F.freq==='days'&&!(F.days&&F.days.length))F.freq='daily';
+    if(F.freq==='days'&&!(F.days&&F.days.length))F.freq='daily';if(F.kind==='avoid'&&F.freq==='weekly')F.freq='daily';
     const o={id:F.id||uid(),name:F.name.trim(),icon:F.icon,ik:F.icon?'':F.ik,cat:F.cat,time:F.time,kind:F.kind,target:F.target>0?F.target:1,unit:F.unit||'회',step:F.step>0?F.step:1,
       freq:F.freq,days:F.freq==='days'?F.days:null,per:F.per,slots:F.kind!=='check'||F.slots.length===1?['']:F.slots.map(s=>s.trim()||'✓'),end:F.end||null,timer:F.timer||0,remind:F.remind||'',why:F.why||'',color:F.color};
     if(o.cat&&!(S.cats||[]).includes(o.cat))(S.cats||=[]).push(o.cat);
@@ -984,7 +984,7 @@ const A={
 document.addEventListener('click',e=>{
   if(e.target.id==='ov'){close();return}
   const b=e.target.closest('[data-a]');if(!b)return;
-  if(b.dataset.a==='chk'&&S.set.hold){if(held){held=false;return}if(!b.classList.contains('on')){toast(tr('꾹 눌러서 체크해','Press and hold to check'));return}}
+  if(b.dataset.a==='chk'&&S.set.hold&&e.detail!==0){if(held){held=false;return}if(!b.classList.contains('on')){toast(tr('꾹 눌러서 체크해','Press and hold to check'));return}}
   const f=A[b.dataset.a];if(!f)return;
   const r=f(b.dataset.x,b.dataset.y,b.dataset.z);
   if(r instanceof Promise)return;
@@ -1003,7 +1003,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('button[dat
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{clearTimeout(holdT);document.querySelectorAll('.cb.hold').forEach(x=>x.classList.remove('hold'))},true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const ro=new ResizeObserver(()=>drawChart());ro.observe(document.body);
-function purgeR(id){S.routines=S.routines.filter(r=>r.id!==id);const ks=new Set(['core']);for(const d in L){const g=L[d];if((g.r&&id in g.r)||(g.n&&id in g.n)){delete g.r[id];if(g.n)delete g.n[id];ks.add(sk(d))}}save([...ks])}
+function purgeR(id){S.routines=S.routines.filter(r=>r.id!==id);const ks=new Set(['core']);for(const d in L){const g=L[d];if((g.r&&id in g.r)||(g.n&&id in g.n)||(g.f&&id in g.f)){delete g.r[id];if(g.n)delete g.n[id];if(g.f)delete g.f[id];ks.add(sk(d))}}save([...ks])}
 /* ---------- onboarding ---------- */
 const RECS=[
  {name:'운동하기',en:'Work out',ik:'muscle',cat:'운동',time:'pm',kind:'check',freq:'weekly',per:3,color:'#ef4444'},
