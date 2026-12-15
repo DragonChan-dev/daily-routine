@@ -47,37 +47,39 @@ h2{font-size:15px;margin:0 0 10px;font-weight:700}
 .ic:hover{background:var(--soft)}
 .chip{min-height:36px;padding:0 12px;border-radius:999px;background:var(--soft);font-size:14px}
 .chip.on{background:var(--acc);color:#fff}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}.seg button{min-height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mute)}.seg.per{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}.seg.per button{padding:0 2px}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 12px 0}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:calc(6px + env(safe-area-inset-top)) 12px 6px}
 .top{max-width:640px;margin:auto;display:flex;align-items:center;gap:4px}
-.top b{font-size:20px;letter-spacing:-.02em}
+.top b{font-size:21px;letter-spacing:-.03em;padding-left:4px}.ic.hi{width:40px;height:40px;color:var(--ink)}.ic.hi svg{width:23px;height:23px}
 #test{display:none;background:var(--rest);color:#000;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
-#sync{font-size:12px;color:var(--mute)}
-nav{max-width:640px;margin:8px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
-nav button{min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
-nav button.on{color:var(--ink);border-color:var(--acc)}
-main{max-width:640px;margin:auto;padding:12px 12px 80px}
+#sync{font-size:11px;color:var(--mute);margin-right:2px;white-space:nowrap}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px max(6px,calc((100vw - 640px)/2)) calc(4px + env(safe-area-inset-bottom))}
+nav button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);border-radius:12px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--acc)}nav button.on svg{stroke-width:2.3}
+main{max-width:640px;margin:auto;padding:8px 12px calc(96px + env(safe-area-inset-bottom))}
 </style>
 <header>
   <div class="top">
-    <button class="ic" data-a="page" data-x="memo" aria-label="메모">✎</button>
     <b>데일리 루틴</b><span id="test">테스트</span>
     <span class="sp"></span><span id="sync"></span>
-    <button class="ic" data-a="page" data-x="social" aria-label="친구" style="position:relative">👥<span id="sbadge" class="bdg"></span></button>
-    <button class="ic" data-a="page" data-x="set" aria-label="설정">⚙</button>
+    <button class="ic hi" data-a="page" data-x="memo" aria-label="메모"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M9 13h4M9 16.5h6M18.4 3.6a1.9 1.9 0 0 1 2.7 2.7L14 13.4l-3.4.7.7-3.4z"/></svg></button>
+    <button class="ic hi" data-a="page" data-x="social" aria-label="친구" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M17 13.8a5 5 0 0 1 3.5 5.2"/></svg><span id="sbadge" class="bdg"></span></button>
+    <button class="ic hi" data-a="page" data-x="set" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
-  <nav id="nav">
-    <button data-a="tab" data-x="today" class="on">오늘</button>
-    <button data-a="tab" data-x="cal">달력</button>
-    <button data-a="tab" data-x="stat">통계</button>
-    <button data-a="tab" data-x="man">만다라트</button>
-    <button data-a="tab" data-x="body">신체</button>
-  </nav>
 </header>
+<nav id="nav">
+  <button data-a="tab" data-x="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg><span>오늘</span></button>
+  <button data-a="tab" data-x="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>달력</span></button>
+  <button data-a="tab" data-x="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>통계</span></button>
+  <button data-a="tab" data-x="man"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>만다라트</span></button>
+  <button data-a="tab" data-x="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M8.5 10a5 5 0 0 1 7 0M12 12.5l1.5-2"/></svg><span>신체</span></button>
+</nav>
 
 <style>
 .dbar{display:flex;align-items:center;gap:4px;margin-bottom:12px}
@@ -87,7 +89,7 @@ main{max-width:640px;margin:auto;padding:12px 12px 80px}
 .prog i{display:block;height:100%;background:var(--ok);border-radius:99px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .stats b{display:block;font-size:24px;letter-spacing:-.02em}
-.rt{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rt{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .rt:first-of-type{border-top:0}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .rt .nm{flex:1;font-weight:600}
@@ -97,23 +99,24 @@ main{max-width:640px;margin:auto;padding:12px 12px 80px}
 .cb.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .slots{display:flex;gap:6px}
 .rest{background:color-mix(in srgb,var(--rest) 18%,var(--card));border-color:var(--rest)}
-.cups{display:flex;flex-wrap:wrap;gap:6px}
-.cup{width:34px;height:40px;border-radius:4px 4px 10px 10px;border:2px solid #38bdf8}
+.cups{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cup{height:40px;border-radius:4px 4px 10px 10px;border:2px solid #38bdf8}
 .cup.on{background:#38bdf8}
 .pill{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
-.small{min-height:32px;padding:0 10px;border-radius:8px;background:var(--soft);font-size:13px;font-weight:600}
+.small{min-height:32px;padding:0 10px;border-radius:8px;background:var(--soft);font-size:13px;font-weight:600;white-space:nowrap}
+.mlist{display:flex;flex-direction:column;gap:6px}.mlist button{display:grid;grid-template-columns:32px 1fr;align-items:center;text-align:left;min-height:52px;padding:6px 12px;border-radius:12px;background:var(--soft);font-weight:600}.mlist button span{grid-row:span 2;font-size:20px}.mlist small{grid-column:2;font-weight:400;color:var(--mute);font-size:12px}
 </style>
 
 <style>
-.ri{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
+.ri{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}
 .rt{flex-wrap:wrap}
 .rt button.nm{text-align:left;min-height:44px}
 .ctl{display:flex;gap:6px;align-items:center}
-.ctl.wide{flex-basis:100%;justify-content:flex-end;padding-left:42px}
-.rt .prog.thin{flex-basis:100%;height:5px;margin:0 0 0 42px}
+.ctl.wide{flex-basis:100%;justify-content:flex-end;padding-left:46px;margin-top:-2px}
+.rt .prog.thin{flex:1;height:6px;margin:0 6px 0 0}
 .cv{min-width:72px;height:44px;border-radius:12px;background:var(--soft);font-size:13px;padding:0 8px}
 .cv b{font-size:16px}.cv small{margin-left:2px;color:var(--mute)}
-.tmb{flex-direction:column;gap:0;font-size:14px;line-height:1;color:var(--acc)}.tmb small{font-size:10px}
+.tmb{flex:none;height:30px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);font-size:12px;font-weight:700;white-space:nowrap}
 .gh{margin:12px 0 2px;font-size:12px;font-weight:700;color:var(--mute)}
 .scroll{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.scroll .chip{flex:none}
 .td{display:flex;align-items:center;gap:10px;padding:4px 0}
@@ -156,7 +159,7 @@ i.lg{width:12px;height:12px;border-radius:3px;display:inline-block}
 .ring b{width:180px;height:180px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:44px;font-variant-numeric:tabular-nums}
 body.hasimg{background-size:cover;background-position:center;background-attachment:fixed}
 body.hasimg header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .burst{position:fixed;left:50%;top:45%;z-index:41;pointer-events:none}
 .burst i{position:absolute;width:10px;height:10px;border-radius:3px;animation:bst 1s ease-out forwards}
@@ -224,6 +227,7 @@ nav button{font-size:clamp(12px,3.6vw,15px);white-space:nowrap;letter-spacing:-.
 .cols{display:flex;gap:8px;flex-wrap:wrap}
 .cols button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}
 .cols button.on{border-color:var(--ink)}
+.cols.accs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.cols.accs button{width:100%;height:auto;aspect-ratio:1;max-width:40px}.cols.accs input{width:100%!important;height:auto!important;aspect-ratio:1;max-width:40px;border-radius:50%;overflow:hidden;background:none}
 </style>
 <div id="ov"><div id="sh" role="dialog" aria-modal="true"></div></div>
 
@@ -588,9 +592,9 @@ function rtRow(r,d,compact){
   const name=reorder&&!compact?`<div class="nm"><span>${esc(r.name)}</span><small>${sub}</small></div><button class="ic" data-a="mv" data-x="${i}" data-y="-1" aria-label="위로">▲</button><button class="ic" data-a="mv" data-x="${i}" data-y="1" aria-label="아래로">▼</button>`
     :compact?`<div class="nm"><span>${esc(r.name)}</span><small>${sub}</small></div>`
     :`<button class="nm" data-a="editR" data-x="${r.id}"><span>${esc(r.name)}</span><small>${sub}</small></button>`;
-  const tm=r.timer&&!compact&&!reorder?`<button class="ic tmb" data-a="tOpen" data-x="${r.id}" data-z="${d}" aria-label="${esc(r.name)} 타이머 ${r.timer}분">▶<small>${r.timer}′</small></button>`:'';
+  const tm=r.timer&&!compact&&!reorder?`<button class="tmb" data-a="tOpen" data-x="${r.id}" data-z="${d}" aria-label="${esc(r.name)} 타이머 ${r.timer}분">▶ ${r.timer}′</button>`:'';
   const bar=r.kind==='count'?`<div class="prog thin"><i style="width:${progress(r,d)*100}%;background:${r.color}"></i></div>`:'';
-  return`<div class="rt ${done&&r.kind!=='avoid'?'done':''} ${r.kind==='avoid'?'av':''}">${ico(r)}${name}${tm}<div class="ctl ${wide?'wide':''}">${ctl}</div>${bar}</div>`;
+  return`<div class="rt ${done&&r.kind!=='avoid'?'done':''} ${r.kind==='avoid'?'av':''}">${ico(r)}${name}${tm}${wide?'':`<div class="ctl">${ctl}</div>`}${wide?`<div class="ctl wide">${bar}${ctl}</div>`:''}</div>`;
 }
 function rtList(d,compact){
   let a=active(d);
@@ -622,7 +626,7 @@ function vitWater(d,compact){
   const cups=Array.from({length:Math.max(goal,g.water)},(_,i)=>`<button class="cup ${i<g.water?'on':''}" data-a="water" data-x="${i+1}" data-z="${d}" aria-label="물 ${i+1}잔"></button>`).join('');
   const vits=S.vitamins.length?S.vitamins.map(v=>{
     const n=(g.vit||{})[v.id]||0,lv=n/v.per,bg=n?`color-mix(in srgb,${v.c} ${30+70*lv}%,var(--soft))`:'var(--soft)';
-    return`<div class="row" style="padding:6px 0"><button class="pill" style="background:${bg};color:${lv>.5?'#fff':'var(--ink)'}" data-a="vit" data-x="${v.id}" data-z="${d}" aria-label="${esc(v.name)} 먹기">${n}/${v.per}</button><span class="sp">${esc(v.name)} <span class="mute">${tr(`하루 ${v.per}번`,`${v.per}×/day`)}</span></span>${compact?'':`<button class="small" data-a="delV" data-x="${v.id}">삭제</button>`}</div>`}).join('')
+    return`<div class="row" style="padding:6px 0"><button class="pill" style="background:${bg};color:${lv>.5?'#fff':'var(--ink)'}" data-a="vit" data-x="${v.id}" data-z="${d}" aria-label="${esc(v.name)} 먹기">${n}/${v.per}</button><span class="sp">${esc(v.name)} <span class="mute">${tr(`하루 ${v.per}번`,`${v.per}×/day`)}</span></span>${compact?'':`<button class="ic xs" data-a="delV" data-x="${v.id}" aria-label="삭제">×</button>`}</div>`}).join('')
     :`<p class="mute">먹는 비타민을 추가해봐.</p>`;
   return`<div class="card"><div class="row"><h2 class="sp">${tr(`물 ${g.water}잔`,`Water ${g.water} cups`)} <span class="mute">${g.water*250}ml / ${tr(`목표 ${goal}잔`,`goal ${goal}`)}</span></h2>${g.water?`<button class="small" data-a="water" data-x="${g.water-1}" data-z="${d}">−1</button>`:''}</div><div class="cups">${cups}</div></div>
   <div class="card"><div class="row"><h2 class="sp">비타민</h2>${compact?'':'<button class="small" data-a="addV">+ 추가</button>'}</div>${vits}</div>`;
@@ -632,11 +636,10 @@ function vToday(){
   const cats=[...new Set(S.routines.filter(r=>!r.arch).map(r=>r.cat).filter(Boolean))];
   return`<div class="dbar"><button class="ic" data-a="day" data-x="-1" aria-label="이전 날">‹</button><div class="d"><b>${fmt(V)}</b><span class="mute">${V===t?'오늘':V<t?'지난 날 · 기록 수정 가능':'앞으로의 날'}</span></div><button class="ic" data-a="day" data-x="1" aria-label="다음 날">›</button></div>
   ${V!==t?`<p style="text-align:center;margin:-4px 0 12px"><button class="small" data-a="day" data-x="0">오늘로 돌아가기</button></p>`:''}
-  <div class="card"><div class="stats"><div><b>${dn}/${a.length}</b><span class="mute">오늘 완료</span></div><div><b>🔥${streak()}${tr('일','d')}</b><span class="mute">연속 달성</span><span class="shd" title="${tr('방어권','Streak shields')}">${'🛡️'.repeat(SI().bank)||'·'}</span></div><div><b>${y.pct}%</b><span class="mute">1년 수행률</span></div></div><div class="prog"><i style="width:${pc}%"></i></div></div>
-  <div class="card ${rest?'rest':''}"><div class="row" style="flex-wrap:wrap;row-gap:6px"><h2 class="sp" style="white-space:nowrap;margin:0;flex:1 0 auto">${rest?'휴식일 · 쉬어도 연속 안 끊겨':'루틴'}</h2>
-  <button class="small" data-a="rest" data-z="${V}">${rest?'휴식 취소':'휴식일'}</button>
-  <button class="small" data-a="reorder">${reorder?'완료':'순서'}</button>
-  <button class="small" data-a="addR" style="background:var(--acc);color:#fff">+ 추가</button></div>
+  <div class="card"><div class="stats"><div><b>${dn}/${a.length}</b><span class="mute">오늘 완료</span></div><div><b>🔥${streak()}${tr('일','d')}</b><span class="mute">연속 달성</span>${SI().bank?`<span class="shd" title="${tr('방어권','Streak shields')}">${'🛡️'.repeat(SI().bank)}</span>`:''}</div><div><b>${y.pct}%</b><span class="mute">1년 수행률</span></div></div><div class="prog"><i style="width:${pc}%"></i></div></div>
+  <div class="card ${rest?'rest':''}"><div class="row"><h2 class="sp" style="margin:0">${rest?'휴식일 · 쉬어도 연속 안 끊겨':'루틴'}</h2>
+  ${reorder?`<button class="small" data-a="reorder" style="background:var(--acc);color:#fff">완료</button>`:`${rest?`<button class="small" data-a="rest" data-z="${V}">휴식 취소</button>`:''}<button class="ic xs" data-a="rMenu" aria-label="${tr('루틴 메뉴','Routine menu')}" style="color:var(--ink);font-size:20px">⋯</button>
+  <button class="small" data-a="addR" style="background:var(--acc);color:#fff">+ 추가</button>`}</div>
   ${cats.length?`<div class="row scroll" style="margin:4px 0 2px"><button class="chip ${!catF?'on':''}" data-a="catF" data-x="">전체</button>${cats.map(c=>`<button class="chip ${catF===c?'on':''}" data-a="catF" data-x="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
   ${rtList(V)}</div>
   ${todoCard(V)}${diaryCard(V)}${vitWater(V)}`;
@@ -702,10 +705,10 @@ function vStats(){
     <div class="prog"><i style="width:${s.rate}%;background:${r.color}"></i></div>
     <div class="nums"><div><b>${hStrength(r)}%</b><span>${tr('습관 힘','Strength')}</span></div><div><b>${s.cur}${s.u}</b><span>지금 연속</span></div><div><b>${s.best}${s.u}</b><span>최고 연속</span></div><div><b>${s.total}${tr('회','×')}</b><span>총 완료</span></div>${r.kind==='count'?`<div><b>${s.sum30}${esc(un(r.unit))}</b><span>30일 합계</span></div>`:''}</div>
     <div class="d30">${dots}</div><p class="mute" style="margin:4px 0 0">${r.freq==='weekly'?tr('최근 4주 달성률','Last 4 weeks'):tr('최근 30일 성공률','Last 30 days')} · ${tr('아래 칸은 최근 30일','squares = last 30 days')}</p></div>`}).join('');
-  return`<div class="card"><div class="row"><h2 class="sp">최근 20주 기록</h2><span class="mute">진할수록 많이 함</span></div>
+  return`<div class="card"><div class="stats"><div><b>${mt?Math.round(md/mt*100):0}%</b><span class="mute">이번 달 완료율</span></div><div><b>${bestStreak()}${tr('일','d')}</b><span class="mute">최고 연속</span></div><div><b>${logged}${tr('일','d')}</b><span class="mute">기록한 날</span></div></div></div>
+  <div class="card"><div class="row"><h2 class="sp">최근 20주 기록</h2><span class="mute">진할수록 많이 함</span></div>
   <div class="hm">${hm}</div>
   <div class="row mute" style="margin-top:8px;gap:4px">적게 ${[0,30,55,80,100].map(p=>`<i class="lg" style="background:${p?`color-mix(in srgb,var(--ok) ${p}%,var(--soft))`:'var(--soft)'}"></i>`).join('')} 많이 <span class="sp"></span><i class="lg" style="background:color-mix(in srgb,var(--rest) 60%,var(--soft))"></i> 휴식</div></div>
-  <div class="card"><div class="stats"><div><b>${mt?Math.round(md/mt*100):0}%</b><span class="mute">이번 달 완료율</span></div><div><b>${bestStreak()}${tr('일','d')}</b><span class="mute">최고 연속</span></div><div><b>${logged}${tr('일','d')}</b><span class="mute">기록한 날</span></div></div></div>
   ${cats.length&&live.length?`<div class="card"><h2>카테고리별 성공률</h2>${catRows}</div>`:''}
   ${(()=>{const c=moodCorr();return`<div class="card"><h2>${tr('기분과 루틴','Mood & routines')}</h2>${c.length?c.slice(0,6).map(x=>{const df=x.on-x.off;return`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)">${ico(x.r)}<span class="sp" style="font-size:14px"><b>${esc(x.r.name)}</b><br><span class="mute">${tr('한 날','Done')} ${moodFace(x.on)} ${x.on.toFixed(1)} · ${tr('안 한 날','Skipped')} ${moodFace(x.off)} ${x.off.toFixed(1)}</span></span><b style="color:${df>=0?'var(--ok)':'var(--bad)'}">${df>=0?'+':''}${df.toFixed(1)}</b></div>`}).join('')+`<p class="mute" style="margin:8px 0 0">${tr('최근 180일 기분 점수(5점 만점) 비교야. +가 클수록 그 루틴을 한 날 기분이 좋았어.','Average mood (out of 5) over the last 180 days. A bigger + means better days when you did it.')}</p>`:`<p class="mute" style="margin:0">${tr('매일 기분을 기록하면, 어떤 루틴을 한 날 기분이 좋은지 알려줘. 루틴마다 한 날·안 한 날이 3일씩 넘게 쌓이면 나와.','Log your mood daily and this shows which routines go with better days. It appears once a routine has 3+ done and 3+ skipped days with a mood.')}</p>`}</div>`})()}
   <div class="card"><h2>🛡️ ${tr('방어권','Streak shields')} <span class="mute">${SI().bank}/2</span></h2><p class="mute" style="margin:0">${tr('7일 연속 달성할 때마다 1개 생겨(최대 2개). 루틴을 놓친 날 자동으로 써서 연속 기록을 지켜줘. 지금까지 쓴 날: ','You earn one every 7 days in a row (max 2). A shield is used automatically on a missed day to protect your streak. Used so far: ')}${SI().fz.size}${tr('일','')}</p></div>
@@ -744,10 +747,10 @@ function vBody(){
   <label class="mute">오늘 근육량 (kg)<input id="bm" inputmode="decimal" value="${esc(r.m??'')}"></label><label class="mute">목표 근육량 (kg)<input id="btm" inputmode="decimal" value="${esc(B.tm)}"></label></div>
   <button class="btn" style="width:100%;margin-top:12px" data-a="bSave">저장</button>
   ${B.h&&r.w?`<p class="mute" style="margin:8px 0 0">BMI ${(r.w/((B.h/100)**2)).toFixed(1)}</p>`:''}</div>
-  <div class="card"><div class="row" style="flex-wrap:wrap"><button class="chip ${metric==='w'?'on':''}" data-a="metric" data-x="w">체중</button><button class="chip ${metric==='m'?'on':''}" data-a="metric" data-x="m">근육량</button></div>
-  <div class="row" style="flex-wrap:wrap;margin-top:8px">${[[7,'1주'],[14,'2주'],[21,'3주'],[30,'1개월'],[90,'3개월'],[180,'6개월']].map(([n,l])=>`<button class="chip ${period===n?'on':''}" data-a="period" data-x="${n}">${l}</button>`).join('')}</div>
+  <div class="card"><div class="row"><h2 class="sp" style="margin:0">${tr('변화','Trend')}</h2><div class="seg"><button class="${metric==='w'?'on':''}" data-a="metric" data-x="w">체중</button><button class="${metric==='m'?'on':''}" data-a="metric" data-x="m">근육량</button></div></div>
+  <div class="seg per" style="margin-top:10px">${[[7,'1주'],[14,'2주'],[21,'3주'],[30,'1개월'],[90,'3개월'],[180,'6개월']].map(([n,l])=>`<button class="${period===n?'on':''}" data-a="period" data-x="${n}">${l}</button>`).join('')}</div>
   <svg id="chart" style="width:100%;height:240px;display:block;margin-top:10px"></svg></div>
-  <div class="card"><h2>최근 기록</h2>${recs.map(d=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span class="sp">${d.slice(5).replace('-','/')}</span><span>${B.recs[d].w??'-'}kg · ${tr('근육','muscle')} ${B.recs[d].m??'-'}kg</span><button class="small" data-a="delRec" data-x="${d}">삭제</button></div>`).join('')||'<p class="mute">아직 기록이 없어.</p>'}</div>`;
+  <div class="card"><h2>최근 기록</h2>${recs.map(d=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span class="sp">${d.slice(5).replace('-','/')}</span><span>${B.recs[d].w??'-'}kg · ${tr('근육','muscle')} ${B.recs[d].m??'-'}kg</span><button class="ic xs" data-a="delRec" data-x="${d}" aria-label="삭제">×</button></div>`).join('')||'<p class="mute">아직 기록이 없어.</p>'}</div>`;
 }
 function drawChart(){
   const svg=$('#chart');if(!svg)return;
@@ -787,24 +790,24 @@ function applyTheme(){
 function vSet(){
   const st=S.set;let img=null;try{img=localStorage.getItem(K+'-bgimg')}catch(e){}
   return`<div class="row" style="margin-bottom:12px"><button class="small" data-a="page" data-x="">‹ 돌아가기</button><h2 class="sp" style="margin:0;text-align:center">설정</h2><span style="width:70px"></span></div>
-  <div class="card"><h2>언어 · Language</h2><div class="row"><button class="chip ${!EN()?'on':''}" data-a="lang" data-x="ko" translate="no">한국어</button><button class="chip ${EN()?'on':''}" data-a="lang" data-x="en" translate="no">English</button></div></div>
+  <div class="card"><h2>계정</h2>${me?`<p style="margin:0 0 8px">${esc(me.email||'')}</p><p class="mute" style="margin:0 0 8px">구글 계정에 저장되고 있어. 다른 기기에서 로그인해도 그대로야.</p><button class="btn g" data-a="logout">로그아웃</button>`:`<p class="mute" style="margin:0 0 8px">지금은 이 기기에만 저장돼. 로그인하면 지금 기록을 계정으로 옮겨줘.</p><button class="btn" data-a="login">Google로 로그인</button>`}</div>
   <div class="card"><h2>화면</h2>
   <label class="mute">모드</label><div class="row" style="margin-top:6px">${[['auto','자동'],['light','밝게'],['dark','어둡게']].map(([k,l])=>`<button class="chip ${(st.theme||'auto')===k?'on':''}" data-a="theme" data-x="${k}">${l}</button>`).join('')}</div>
-  <label class="mute" style="display:block;margin-top:14px">강조색</label><div class="cols" style="margin-top:6px">${ACCS.map(c=>`<button class="${st.acc===c?'on':''}" style="background:${c}" data-a="acc" data-x="${c}" aria-label="강조색 ${c}"></button>`).join('')}<input type="color" id="accIn" value="${st.acc||'#3554e8'}" style="width:44px;height:34px;padding:0;border:0" aria-label="강조색 직접 고르기"></div>
+  <label class="mute" style="display:block;margin-top:14px">강조색</label><div class="cols accs" style="margin-top:6px">${ACCS.map(c=>`<button class="${st.acc===c?'on':''}" style="background:${c}" data-a="acc" data-x="${c}" aria-label="강조색 ${c}"></button>`).join('')}<input type="color" id="accIn" value="${st.acc||'#3554e8'}" style="width:44px;height:34px;padding:0;border:0" aria-label="강조색 직접 고르기"></div>
   <label class="mute" style="display:block;margin-top:14px">아이콘 스타일</label><div class="isty">${ISTY.map(([k,l])=>`<button class="${(st.icon||'3d')===k?'on':''}" data-a="iconSt" data-x="${k}"><span class="row" style="gap:3px;justify-content:center">${['muscle','book','drop'].map((ik,j)=>`<span class="ri sm" style="background:${icBg(['#ef4444','#22c55e','#0ea5e9'][j],k)}">${icImg(ik,['#ef4444','#22c55e','#0ea5e9'][j],k)}</span>`).join('')}</span><small>${l}</small></button>`).join('')}</div>
   <label class="mute" style="display:block;margin-top:14px">배경색</label><div class="row" style="flex-wrap:wrap;margin-top:6px">${BGS.map(([k,l,a,b])=>`<button class="bgsw ${(st.bg||'base')===k?'on':''}" data-a="bg" data-x="${k}" style="background:light-dark(${a},${b})">${l}</button>`).join('')}</div>
   <label class="mute" style="display:block;margin-top:14px">배경 사진 <span>(이 기기에만 저장돼)</span></label><div class="row" style="margin-top:6px"><label class="btn g" style="display:inline-flex;align-items:center;margin:0;color:var(--ink);font-size:15px">사진 고르기<input type="file" id="bgFile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>${img?'<button class="small" data-a="bgDel">사진 지우기</button>':''}</div></div>
   <div class="card"><h2>기본</h2>
+  <div class="row" style="margin-bottom:14px"><span class="sp">언어 · Language</span><button class="chip ${!EN()?'on':''}" data-a="lang" data-x="ko" translate="no">한국어</button><button class="chip ${EN()?'on':''}" data-a="lang" data-x="en" translate="no">English</button></div>
   <div class="row" style="margin-bottom:10px"><span class="sp">${tr('꾹 눌러서 체크하기','Press and hold to check')}<br><small class="mute">${tr('실수로 체크되는 걸 막고, 완료할 때 손맛이 생겨','Prevents accidental taps and makes finishing feel satisfying')}</small></span><button class="chip ${S.set.hold?'on':''}" data-a="hold" data-x="${S.set.hold?0:1}">${S.set.hold?'ON':'OFF'}</button></div>
   <div class="row" style="margin-bottom:10px"><span class="sp">${tr('이어서 하기 음성 안내','Voice guide in Play all')}</span><button class="chip ${S.set.voice!==false?'on':''}" data-a="voice" data-x="${S.set.voice!==false?0:1}">${S.set.voice!==false?'ON':'OFF'}</button></div><label class="mute">1년 수행률 시작일<input type="date" id="sStart" value="${S.start}"></label><label class="mute" style="display:block;margin-top:8px">하루 물 목표 (잔, 1잔 250ml)<input id="sWater" inputmode="numeric" value="${st.water}"></label><button class="btn" style="width:100%;margin-top:12px" data-a="setSave">저장</button></div>
-  <div class="card"><h2>테스트 모드 · 날짜 바꿔보기</h2><p class="mute" style="margin:0 0 8px">${tr(`앱의 '오늘'을 앞뒤로 옮겨서 테스트해봐. 지금 ${st.off>0?'+':''}${st.off}일`,`Shift the app's 'today' to test. Now ${st.off>0?'+':''}${st.off} days`)} (${today()})</p><div class="row" style="flex-wrap:wrap"><button class="chip" data-a="off" data-x="-7">−7일</button><button class="chip" data-a="off" data-x="-1">−1일</button><button class="chip" data-a="off" data-x="1">+1일</button><button class="chip" data-a="off" data-x="7">+7일</button><button class="chip" data-a="off" data-x="0">원래대로</button></div></div>
-  <div class="card"><h2>계정</h2>${me?`<p style="margin:0 0 8px">${esc(me.email||'')}</p><p class="mute" style="margin:0 0 8px">구글 계정에 저장되고 있어. 다른 기기에서 로그인해도 그대로야.</p><button class="btn g" data-a="logout">로그아웃</button>`:`<p class="mute" style="margin:0 0 8px">지금은 이 기기에만 저장돼. 로그인하면 지금 기록을 계정으로 옮겨줘.</p><button class="btn" data-a="login">Google로 로그인</button>`}</div>
-  <div class="card"><h2>앱으로 설치</h2>${standalone?'<p class="mute" style="margin:0">지금 앱으로 쓰고 있어 ✓</p>':`<p class="mute" style="margin:0 0 8px">홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려. 인터넷이 끊겨도 열려.</p><button class="btn" data-a="install">앱으로 설치하기</button>`}</div>
   <div class="card"><h2>알림</h2>${notifState()==='granted'?`<p class="mute" style="margin:0 0 8px">알림 켜짐 ✓ 루틴 수정에서 '알림 시간'을 정하면 그 시간에 알려줘. 이미 한 루틴은 안 울려.</p><button class="btn g" data-a="notifTest">테스트 알림 보내기</button>`:notifState()==='denied'?'<p class="mute" style="margin:0">알림이 차단돼 있어. 브라우저(또는 폰) 설정에서 이 사이트 알림을 허용해줘.</p>':`<p class="mute" style="margin:0 0 8px">루틴마다 정한 시간에 알려줘.</p><button class="btn" data-a="notifOn">알림 켜기</button>`}
   <p class="mute" style="margin:8px 0 0">지금은 앱(또는 브라우저 탭)이 켜져 있거나 뒤에 열려 있을 때만 울려. 완전히 꺼져 있어도 오게 하려면 서버 쪽 작업이 더 필요해.${isIOS?tr(' 아이폰은 홈 화면에 추가한 앱에서만 알림이 돼.',' On iPhone, notifications only work from the Home Screen app.'):''}</p></div>
+  <div class="card"><h2>앱으로 설치</h2>${standalone?'<p class="mute" style="margin:0">지금 앱으로 쓰고 있어 ✓</p>':`<p class="mute" style="margin:0 0 8px">홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려. 인터넷이 끊겨도 열려.</p><button class="btn" data-a="install">앱으로 설치하기</button>`}</div>
   ${S.routines.some(r=>r.arch)?`<div class="card"><h2>보관한 루틴</h2>${S.routines.filter(r=>r.arch).map(r=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)">${ico(r)}<span class="sp">${esc(r.name)} <small class="mute">${r.arch.slice(5).replace('-','/')} ${tr('보관','archived')}</small></span><button class="small" data-a="unarch" data-x="${r.id}">다시 꺼내기</button><button class="small" data-a="delArch" data-x="${r.id}">삭제</button></div>`).join('')}</div>`:''}
   <div class="card"><h2>데이터</h2><div class="row" style="flex-wrap:wrap"><button class="btn g" data-a="exp">백업 복사</button><button class="btn g" data-a="imp">백업 붙여넣기</button><button class="btn r" data-a="reset">전체 초기화</button></div>
-  <p class="mute" style="margin:12px 0 0"><a href="privacy.html" style="color:var(--acc)">개인정보처리방침</a> · ${me?'<button class="mute" data-a="wipe" style="text-decoration:underline">계정과 데이터 전부 삭제</button>':'<button class="mute" data-a="wipe" style="text-decoration:underline">이 기기 데이터 전부 삭제</button>'}</p></div>`;
+  <p class="mute" style="margin:12px 0 0"><a href="privacy.html" style="color:var(--acc)">개인정보처리방침</a> · ${me?'<button class="mute" data-a="wipe" style="text-decoration:underline">계정과 데이터 전부 삭제</button>':'<button class="mute" data-a="wipe" style="text-decoration:underline">이 기기 데이터 전부 삭제</button>'}</p></div>
+  <div class="card"><h2>테스트 모드 · 날짜 바꿔보기</h2><p class="mute" style="margin:0 0 8px">${tr(`앱의 '오늘'을 앞뒤로 옮겨서 테스트해봐. 지금 ${st.off>0?'+':''}${st.off}일`,`Shift the app's 'today' to test. Now ${st.off>0?'+':''}${st.off} days`)} (${today()})</p><div class="row" style="flex-wrap:wrap"><button class="chip" data-a="off" data-x="-7">−7일</button><button class="chip" data-a="off" data-x="-1">−1일</button><button class="chip" data-a="off" data-x="1">+1일</button><button class="chip" data-a="off" data-x="7">+7일</button><button class="chip" data-a="off" data-x="0">원래대로</button></div></div>`;
 }
 function render(){
   SIc=null;
@@ -963,6 +966,9 @@ const A={
   water:(x,_,d)=>{const g=mut(d);g.water=(g.water===+x?+x-1:+x);save(['m'+d.slice(0,7)])},
   vit:(id,_,d)=>{const g=mut(d),v=S.vitamins.find(v=>v.id===id),n=g.vit[id]||0;g.vit[id]=n>=v.per?0:n+1;save(['m'+d.slice(0,7)])},
   reorder:()=>{reorder=!reorder},
+  rMenu:()=>{const r=lg(V).rest;sheet(`<h2 style="font-size:18px">${tr('루틴','Routines')}</h2><div class="mlist"><button data-a="mRest"><span>${r?'☀️':'🌙'}</span>${r?tr('휴식 취소','Undo rest'):tr('오늘은 휴식일로','Make today a rest day')}<small>${tr('쉬어도 연속 기록이 안 끊겨','Your streak stays safe')}</small></button><button data-a="mOrder"><span>↕️</span>${tr('순서 바꾸기','Reorder')}</button><button data-a="close"><span>✕</span>${tr('닫기','Close')}</button></div>`);return 1},
+  mRest:()=>{close();A.rest(0,0,V)},
+  mOrder:()=>{close();reorder=true},
   mv:(i,dir)=>{i=+i;const j=i+(+dir);if(j<0||j>=S.routines.length)return;const R=S.routines;[R[i],R[j]]=[R[j],R[i]];save(['core'])},
   addR:()=>{rForm(null);return 1},
   editR:id=>{rForm(S.routines.find(r=>r.id===id));return 1},
