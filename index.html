@@ -77,7 +77,7 @@ main{max-width:640px;margin:auto;padding:8px 12px calc(96px + env(safe-area-inse
   <button data-a="tab" data-x="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg><span>오늘</span></button>
   <button data-a="tab" data-x="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>달력</span></button>
   <button data-a="tab" data-x="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>통계</span></button>
-  <button data-a="tab" data-x="man"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>만다라트</span></button>
+  <button data-a="tab" data-x="man"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>목표</span></button>
   <button data-a="tab" data-x="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M8.5 10a5 5 0 0 1 7 0M12 12.5l1.5-2"/></svg><span>신체</span></button>
 </nav>
 
@@ -99,6 +99,7 @@ main{max-width:640px;margin:auto;padding:8px 12px calc(96px + env(safe-area-inse
 .cb.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .slots{display:flex;gap:6px}
 .rest{background:color-mix(in srgb,var(--rest) 18%,var(--card));border-color:var(--rest)}
+.vps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vp{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 6px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:600}.vp b{min-width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-size:11px;background:color-mix(in srgb,var(--c) 22%,var(--card));color:var(--ink)}.vp.on b{background:var(--c);color:#fff;font-size:14px}.vp.on{color:var(--mute)}
 .cups{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .cup{height:40px;border-radius:4px 4px 10px 10px;border:2px solid #38bdf8}
 .cup.on{background:#38bdf8}
@@ -125,7 +126,7 @@ main{max-width:640px;margin:auto;padding:8px 12px calc(96px + env(safe-area-inse
 .tb.on{background:var(--acc);border-color:var(--acc)}
 .ic.xs{width:36px;height:36px;font-size:18px;color:var(--mute)}
 .moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.moods button{min-height:60px;border-radius:12px;background:var(--soft);font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid transparent}
+.moods button{min-height:52px;border-radius:12px;background:var(--soft);font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid transparent}
 .moods small{font-size:11px;color:var(--mute)}
 .moods button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;max-height:208px;overflow-y:auto;padding:2px}
@@ -145,6 +146,11 @@ main{max-width:640px;margin:auto;padding:8px 12px calc(96px + env(safe-area-inse
 i.lg{width:12px;height:12px;border-radius:3px;display:inline-block}
 .st .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px;margin-top:10px;text-align:center}
 .st .nums b{display:block;font-size:18px}.st .nums span{font-size:12px;color:var(--mute)}
+.rs{border-top:1px solid var(--line)}.rs:first-of-type{border-top:0}
+.rs summary{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none}.rs summary::-webkit-details-marker{display:none}
+.rs summary .sp b{display:block;font-size:15px}.rs summary small{color:var(--mute);font-size:12px}
+.rsr{width:84px;flex:none;text-align:right}.rsr b{font-size:17px}.rsr .prog{display:block;height:5px;margin-top:4px}
+.rs .st{padding:0 0 12px}.rs[open] summary .rsr b{color:var(--acc)}
 .d30{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin-top:10px}
 .d30 i{aspect-ratio:1;border-radius:2px;display:block}
 .bar{display:grid;grid-template-columns:70px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:14px;margin:6px 0}
@@ -542,6 +548,8 @@ function drawPlayer(){
   <button class="small" data-a="close" style="margin-top:12px">${tr('그만하기','Stop')}</button></div>`);
 }
 let MPc=null;
+const hid=k=>!!(S.set.hide||{})[k];
+const FEATS=()=>[['todo',tr('할 일','To-do')],['diary',tr('오늘 한 줄 (기분·일기)','Mood & note')],['water',tr('물','Water')],['vit',tr('비타민','Vitamins')],['man',tr('목표 탭 (만다라트)','Goals tab (Mandalart)')],['body',tr('신체 탭','Body tab')],['soc',tr('친구','Friends')]];
 function subPct(s){
   if(s.done)return 100;
   const rs=(s.rids||[]).map(id=>S.routines.find(r=>r.id===id)).filter(Boolean);
@@ -647,14 +655,14 @@ function diaryCard(d,compact){
   <textarea id="note" data-z="${d}" rows="2" placeholder="오늘 어땠어? 한 줄만 적어봐" style="margin-top:10px">${esc(g.note||'')}</textarea></div>`;
 }
 function vitWater(d,compact){
-  const g=lg(d),goal=S.set.water||8;
+  const g=lg(d),goal=S.set.water||8,sw=!hid('water'),sv=!hid('vit');
+  if(!sw&&!sv)return'';
   const cups=Array.from({length:Math.max(goal,g.water)},(_,i)=>`<button class="cup ${i<g.water?'on':''}" data-a="water" data-x="${i+1}" data-z="${d}" aria-label="물 ${i+1}잔"></button>`).join('');
-  const vits=S.vitamins.length?S.vitamins.map(v=>{
-    const n=(g.vit||{})[v.id]||0,lv=n/v.per,bg=n?`color-mix(in srgb,${v.c} ${30+70*lv}%,var(--soft))`:'var(--soft)';
-    return`<div class="row" style="padding:6px 0"><button class="pill" style="background:${bg};color:${lv>.5?'#fff':'var(--ink)'}" data-a="vit" data-x="${v.id}" data-z="${d}" aria-label="${esc(v.name)} 먹기">${n}/${v.per}</button><span class="sp">${esc(v.name)} <span class="mute">${tr(`하루 ${v.per}번`,`${v.per}×/day`)}</span></span>${compact?'':`<button class="ic xs" data-a="delV" data-x="${v.id}" aria-label="삭제">×</button>`}</div>`}).join('')
-    :`<p class="mute">먹는 비타민을 추가해봐.</p>`;
-  return`<div class="card"><div class="row"><h2 class="sp">${tr(`물 ${g.water}잔`,`Water ${g.water} cups`)} <span class="mute">${g.water*250}ml / ${tr(`목표 ${goal}잔`,`goal ${goal}`)}</span></h2>${g.water?`<button class="small" data-a="water" data-x="${g.water-1}" data-z="${d}">−1</button>`:''}</div><div class="cups">${cups}</div></div>
-  <div class="card"><div class="row"><h2 class="sp">비타민</h2>${compact?'':'<button class="small" data-a="addV">+ 추가</button>'}</div>${vits}</div>`;
+  const vits=S.vitamins.map(v=>{const n=(g.vit||{})[v.id]||0,ok=n>=v.per;
+    return`<button class="vp ${ok?'on':''}" style="--c:${v.c}" data-a="vit" data-x="${v.id}" data-z="${d}" aria-label="${esc(v.name)} 먹기"><b>${ok?'✓':`${n}/${v.per}`}</b>${esc(v.name)}</button>`}).join('');
+  const W=sw?`<div class="row"><b class="sp">${tr(`💧 물 ${g.water}잔`,`💧 Water ${g.water}`)} <span class="mute" style="font-weight:400">${g.water*250}ml / ${tr(`목표 ${goal}잔`,`goal ${goal}`)}</span></b>${g.water?`<button class="small" data-a="water" data-x="${g.water-1}" data-z="${d}">−1</button>`:''}</div><div class="cups" style="margin-top:8px">${cups}</div>`:'';
+  const Vt=sv?`<div class="row" style="${sw?'margin-top:14px':''}"><b class="sp">💊 ${tr('비타민','Vitamins')}</b>${compact?'':`<button class="small" data-a="${S.vitamins.length?'vEdit':'addV'}">${S.vitamins.length?tr('관리','Manage'):'+ '+tr('추가','Add')}</button>`}</div>${vits?`<div class="vps">${vits}</div>`:`<p class="mute" style="margin:6px 0 0">${tr('먹는 비타민을 추가해봐.','Add the vitamins you take.')}</p>`}`:'';
+  return`<div class="card">${W}${Vt}</div>`;
 }
 function vToday(){
   const t=today(),a=required(V),dn=a.filter(r=>isDone(r,V)).length,pc=a.length?Math.round(dn/a.length*100):0,rest=lg(V).rest,y=yearPct();
@@ -667,7 +675,7 @@ function vToday(){
   <button class="small" data-a="addR" style="background:var(--acc);color:#fff">+ 추가</button>`}</div>
   ${cats.length?`<div class="row scroll" style="margin:4px 0 2px"><button class="chip ${!catF?'on':''}" data-a="catF" data-x="">전체</button>${cats.map(c=>`<button class="chip ${catF===c?'on':''}" data-a="catF" data-x="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
   ${rtList(V)}</div>
-  ${todoCard(V)}${diaryCard(V)}${vitWater(V)}`;
+  ${hid('todo')?'':todoCard(V)}${hid('diary')?'':diaryCard(V)}${vitWater(V)}`;
 }
 function weekGrid(anchor){
   const days=weekDays(anchor),d0=days[0],t=today();
@@ -726,19 +734,16 @@ function vStats(){
   const catRows=cats.map(c=>{const rs=live.filter(r=>(r.cat||'기타')===c);const v=Math.round(rs.reduce((s,r)=>s+rStats(r).rate,0)/rs.length);return`<div class="bar"><span>${esc(c)}</span><div class="prog"><i style="width:${v}%;background:var(--acc)"></i></div><b>${v}%</b></div>`}).join('');
   const rcards=live.map(r=>{const s=rStats(r);
     const dots=Array.from({length:30},(_,i)=>{const d=add(t,i-29);if(!applies(r,d))return'<i></i>';const p=progress(r,d);return`<i style="background:${p>=1?r.color:p>0?`color-mix(in srgb,${r.color} 40%,var(--soft))`:'var(--soft)'}"></i>`}).join('');
-    return`<div class="card st"><div class="row">${ico(r)}<b class="sp">${esc(r.name)}</b><b style="font-size:22px">${s.rate}%</b></div>
-    <div class="prog"><i style="width:${s.rate}%;background:${r.color}"></i></div>
-    <div class="nums"><div><b>${hStrength(r)}%</b><span>${tr('습관 힘','Strength')}</span></div><div><b>${s.cur}${s.u}</b><span>지금 연속</span></div><div><b>${s.best}${s.u}</b><span>최고 연속</span></div><div><b>${s.total}${tr('회','×')}</b><span>총 완료</span></div>${r.kind==='count'?`<div><b>${s.sum30}${esc(un(r.unit))}</b><span>30일 합계</span></div>`:''}</div>
-    <div class="d30">${dots}</div><p class="mute" style="margin:4px 0 0">${r.freq==='weekly'?tr('최근 4주 달성률','Last 4 weeks'):tr('최근 30일 성공률','Last 30 days')} · ${tr('아래 칸은 최근 30일','squares = last 30 days')}</p></div>`}).join('');
-  return`<div class="card"><div class="stats"><div><b>${mt?Math.round(md/mt*100):0}%</b><span class="mute">이번 달 완료율</span></div><div><b>${bestStreak()}${tr('일','d')}</b><span class="mute">최고 연속</span></div><div><b>${logged}${tr('일','d')}</b><span class="mute">기록한 날</span></div></div></div>
+    return`<details class="rs"><summary>${ico(r)}<span class="sp"><b>${esc(r.name)}</b><small>${tr('습관 힘','Strength')} ${hStrength(r)}% · 🔥${s.cur}${s.u}</small></span><span class="rsr"><b>${s.rate}%</b><span class="prog"><i style="width:${s.rate}%;background:${r.color}"></i></span></span></summary>
+    <div class="st"><div class="nums"><div><b>${hStrength(r)}%</b><span>${tr('습관 힘','Strength')}</span></div><div><b>${s.cur}${s.u}</b><span>지금 연속</span></div><div><b>${s.best}${s.u}</b><span>최고 연속</span></div><div><b>${s.total}${tr('회','×')}</b><span>총 완료</span></div>${r.kind==='count'?`<div><b>${s.sum30}${esc(un(r.unit))}</b><span>30일 합계</span></div>`:''}</div>
+    <div class="d30">${dots}</div><p class="mute" style="margin:4px 0 0">${r.freq==='weekly'?tr('최근 4주 달성률','Last 4 weeks'):tr('최근 30일 성공률','Last 30 days')} · ${tr('아래 칸은 최근 30일','squares = last 30 days')}</p></div></details>`}).join('');
+  return`<div class="card"><div class="stats"><div><b>${mt?Math.round(md/mt*100):0}%</b><span class="mute">이번 달 완료율</span></div><div><b>${bestStreak()}${tr('일','d')}</b><span class="mute">최고 연속</span></div><div><b>${logged}${tr('일','d')}</b><span class="mute">기록한 날</span></div></div><p class="mute" style="margin:12px 0 0;text-align:center">🛡️ ${tr('방어권','Shields')} ${SI().bank}/2 · ${tr('7일 연속마다 1개, 놓친 날 자동 사용','1 per 7-day run, auto-used on a missed day')}${SI().fz.size?` · ${tr('지금까지 쓴 날: ','used: ')}${SI().fz.size}${tr('일','')}`:''}</p></div>
+  ${live.length?`<div class="card"><div class="row"><h2 class="sp">${tr('루틴별','By routine')}</h2><span class="mute">${tr('눌러서 자세히','Tap for details')}</span></div>${rcards}</div>`:'<p class="mute">루틴을 만들면 여기에 루틴별 통계가 나와.</p>'}
   <div class="card"><div class="row"><h2 class="sp">최근 20주 기록</h2><span class="mute">진할수록 많이 함</span></div>
   <div class="hm">${hm}</div>
   <div class="row mute" style="margin-top:8px;gap:4px">적게 ${[0,30,55,80,100].map(p=>`<i class="lg" style="background:${p?`color-mix(in srgb,var(--ok) ${p}%,var(--soft))`:'var(--soft)'}"></i>`).join('')} 많이 <span class="sp"></span><i class="lg" style="background:color-mix(in srgb,var(--rest) 60%,var(--soft))"></i> 휴식</div></div>
   ${cats.length&&live.length?`<div class="card"><h2>카테고리별 성공률</h2>${catRows}</div>`:''}
-  ${(()=>{const c=moodCorr();return`<div class="card"><h2>${tr('기분과 루틴','Mood & routines')}</h2>${c.length?c.slice(0,6).map(x=>{const df=x.on-x.off;return`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)">${ico(x.r)}<span class="sp" style="font-size:14px"><b>${esc(x.r.name)}</b><br><span class="mute">${tr('한 날','Done')} ${moodFace(x.on)} ${x.on.toFixed(1)} · ${tr('안 한 날','Skipped')} ${moodFace(x.off)} ${x.off.toFixed(1)}</span></span><b style="color:${df>=0?'var(--ok)':'var(--bad)'}">${df>=0?'+':''}${df.toFixed(1)}</b></div>`}).join('')+`<p class="mute" style="margin:8px 0 0">${tr('최근 180일 기분 점수(5점 만점) 비교야. +가 클수록 그 루틴을 한 날 기분이 좋았어.','Average mood (out of 5) over the last 180 days. A bigger + means better days when you did it.')}</p>`:`<p class="mute" style="margin:0">${tr('매일 기분을 기록하면, 어떤 루틴을 한 날 기분이 좋은지 알려줘. 루틴마다 한 날·안 한 날이 3일씩 넘게 쌓이면 나와.','Log your mood daily and this shows which routines go with better days. It appears once a routine has 3+ done and 3+ skipped days with a mood.')}</p>`}</div>`})()}
-  <div class="card"><h2>🛡️ ${tr('방어권','Streak shields')} <span class="mute">${SI().bank}/2</span></h2><p class="mute" style="margin:0">${tr('7일 연속 달성할 때마다 1개 생겨(최대 2개). 루틴을 놓친 날 자동으로 써서 연속 기록을 지켜줘. 지금까지 쓴 날: ','You earn one every 7 days in a row (max 2). A shield is used automatically on a missed day to protect your streak. Used so far: ')}${SI().fz.size}${tr('일','')}</p></div>
-  <div class="card"><h2>${tr('최근 30일 기분','Mood, last 30 days')}</h2><div class="mbars">${MOODS.map((m,i)=>`<div><span class="mb" style="height:${moodC[i]/mMax*70}px"></span><b>${moodC[i]}</b><span style="font-size:22px">${m}</span></div>`).join('')}</div></div>
-  ${rcards||'<p class="mute">루틴을 만들면 여기에 루틴별 통계가 나와.</p>'}`;
+  ${(()=>{const c=moodCorr();return`<div class="card"><h2>${tr('기분','Mood')}</h2><div class="mbars">${MOODS.map((m,i)=>`<div><span class="mb" style="height:${moodC[i]/mMax*70}px"></span><b>${moodC[i]}</b><span style="font-size:22px">${m}</span></div>`).join('')}</div><p class="mute" style="margin:6px 0 12px;text-align:center">${tr('최근 30일','Last 30 days')}</p><h2 style="font-size:14px">${tr('어떤 루틴을 한 날 기분이 좋았을까','Which routines go with better days')}</h2>${c.length?c.slice(0,6).map(x=>{const df=x.on-x.off;return`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)">${ico(x.r)}<span class="sp" style="font-size:14px"><b>${esc(x.r.name)}</b><br><span class="mute">${tr('한 날','Done')} ${moodFace(x.on)} ${x.on.toFixed(1)} · ${tr('안 한 날','Skipped')} ${moodFace(x.off)} ${x.off.toFixed(1)}</span></span><b style="color:${df>=0?'var(--ok)':'var(--bad)'}">${df>=0?'+':''}${df.toFixed(1)}</b></div>`}).join('')+`<p class="mute" style="margin:8px 0 0">${tr('최근 180일 기분 점수(5점 만점) 비교야. +가 클수록 그 루틴을 한 날 기분이 좋았어.','Average mood (out of 5) over the last 180 days. A bigger + means better days when you did it.')}</p>`:`<p class="mute" style="margin:0">${tr('매일 기분을 기록하면, 어떤 루틴을 한 날 기분이 좋은지 알려줘. 루틴마다 한 날·안 한 날이 3일씩 넘게 쌓이면 나와.','Log your mood daily and this shows which routines go with better days. It appears once a routine has 3+ done and 3+ skipped days with a mood.')}</p>`}</div>`})()}`;
 }
 let CT='acc';try{CT=localStorage.getItem(K+'-ct')||'acc'}catch(e){}
 function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
@@ -886,6 +891,7 @@ function vSet(){
   <label class="mute" style="display:block;margin-top:14px">아이콘 스타일</label><div class="isty">${ISTY.map(([k,l])=>`<button class="${(st.icon||'3d')===k?'on':''}" data-a="iconSt" data-x="${k}"><span class="row" style="gap:3px;justify-content:center">${['muscle','book','drop'].map((ik,j)=>`<span class="ri sm" style="background:${icBg(['#ef4444','#22c55e','#0ea5e9'][j],k)}">${icImg(ik,['#ef4444','#22c55e','#0ea5e9'][j],k)}</span>`).join('')}</span><small>${l}</small></button>`).join('')}</div>
   <label class="mute" style="display:block;margin-top:14px">배경색</label><div class="row" style="flex-wrap:wrap;margin-top:6px">${BGS.map(([k,l,a,b])=>`<button class="bgsw ${(st.bg||'base')===k?'on':''}" data-a="bg" data-x="${k}" style="background:light-dark(${a},${b})">${l}</button>`).join('')}</div>
   <label class="mute" style="display:block;margin-top:14px">배경 사진 <span>(이 기기에만 저장돼)</span></label><div class="row" style="margin-top:6px"><label class="btn g" style="display:inline-flex;align-items:center;margin:0;color:var(--ink);font-size:15px">사진 고르기<input type="file" id="bgFile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>${img?'<button class="small" data-a="bgDel">사진 지우기</button>':''}</div></div>
+  <div class="card"><h2>${tr('보일 기능','Features shown')}</h2><p class="mute" style="margin:0 0 6px">${tr('안 쓰는 건 꺼서 화면을 단순하게. 꺼도 기록은 그대로 남아.','Turn off what you don\'t use. Your records stay.')}</p>${FEATS().map(([k,l])=>`<div class="row" style="padding:5px 0"><span class="sp">${l}</span><button class="chip ${hid(k)?'':'on'}" data-a="feat" data-x="${k}" aria-pressed="${!hid(k)}">${hid(k)?'OFF':'ON'}</button></div>`).join('')}</div>
   <div class="card"><h2>기본</h2>
   <div class="row" style="margin-bottom:14px"><span class="sp">언어 · Language</span><button class="chip ${!EN()?'on':''}" data-a="lang" data-x="ko" translate="no">한국어</button><button class="chip ${EN()?'on':''}" data-a="lang" data-x="en" translate="no">English</button></div>
   <div class="row" style="margin-bottom:10px"><span class="sp">${tr('꾹 눌러서 체크하기','Press and hold to check')}<br><small class="mute">${tr('실수로 체크되는 걸 막고, 완료할 때 손맛이 생겨','Prevents accidental taps and makes finishing feel satisfying')}</small></span><button class="chip ${S.set.hold?'on':''}" data-a="hold" data-x="${S.set.hold?0:1}">${S.set.hold?'ON':'OFF'}</button></div>
@@ -901,7 +907,11 @@ function vSet(){
 function render(){
   SIc=null;MPc=null;
   loadIcons(page==='set');
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',!page&&b.dataset.x===tab));
+  if(hid(tab))tab='today';
+  let nv=0;document.querySelectorAll('#nav button').forEach(b=>{const h=hid(b.dataset.x);b.style.display=h?'none':'';if(!h)nv++;b.classList.toggle('on',!page&&b.dataset.x===tab)});
+  $('#nav').style.gridTemplateColumns=`repeat(${nv},minmax(0,1fr))`;
+  const sb=document.querySelector('.top [data-x=social]');if(sb)sb.style.display=hid('soc')?'none':'';
+  if(page==='social'&&hid('soc'))page=null;
   $('#test').style.display=S.set.off?'inline':'none';
   $('#main').innerHTML=page==='social'?vSocial():page==='memo'?vMemo():page==='set'?vSet():tab==='today'?vToday():tab==='cal'?vCal():tab==='stat'?vStats():tab==='man'?vMan():vBody();
   if(!page&&tab==='body')drawChart();
@@ -1089,6 +1099,8 @@ const A={
     ${j>=0?(()=>{mLk=[...(it.rids||[])];const live=S.routines.filter(r=>!r.arch);return`<label>${tr('연결할 루틴','Link routines')}</label><p class="mute" style="margin:0 0 6px">${tr('체크할 때마다 이 칸이 채워져. 여러 개 고를 수 있어.','Each check fills this cell. Pick as many as you like.')}</p><div class="row" style="flex-wrap:wrap" id="mlk">${live.map(r=>{const o=goalOf(r);const other=o&&!(o.i===i&&o.j===j);return`<button class="chip ${mLk.includes(r.id)?'on':''}" data-a="mLink" data-x="${r.id}" aria-pressed="${mLk.includes(r.id)}">${esc(icoTxt(r))} ${esc(r.name)}${other?` <small style="opacity:.7">· ${esc(o.s.t||'')}</small>`:''}</button>`}).join('')||`<span class="mute">${tr('먼저 루틴을 만들어줘.','Make a routine first.')}</span>`}</div>`})():''}
     <label class="row" style="color:var(--ink);font-size:16px;margin-top:16px"><input type="checkbox" id="md" ${it.done?'checked':''} style="width:24px;height:24px"> 완료</label>
     <div class="row" style="margin-top:20px"><button class="btn g sp" data-a="close">취소</button><button class="btn sp" data-a="mSave" data-x="${i}" data-y="${j}">저장</button></div>`);return 1},
+  feat:k=>{S.set.hide=S.set.hide||{};S.set.hide[k]=!S.set.hide[k];save(['core'])},
+  vEdit:()=>{sheet(`<h2 style="font-size:18px">${tr('비타민 관리','Vitamins')}</h2>${S.vitamins.map(v=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><i class="dot" style="background:${v.c}"></i><span class="sp">${esc(v.name)} <span class="mute">${tr(`하루 ${v.per}번`,`${v.per}×/day`)}</span></span><button class="small" data-a="delV" data-x="${v.id}">${tr('삭제','Delete')}</button></div>`).join('')||`<p class="mute">${tr('아직 없어.','None yet.')}</p>`}<div class="row" style="margin-top:14px"><button class="btn g sp" data-a="close">${tr('닫기','Close')}</button><button class="btn sp" data-a="addV">+ ${tr('추가','Add')}</button></div>`);return 1},
   shareCard:()=>{cardSheet();return 1},
   cardT:k=>{CT=k;try{localStorage.setItem(K+'-ct',k)}catch(e){}cardSheet();return 1},
   cardSave:()=>{cardBlob().then(b=>{cardDl(b);toast(tr('이미지를 저장했어','Image saved'))});return 1},
