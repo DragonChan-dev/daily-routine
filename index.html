@@ -135,6 +135,7 @@ main{max-width:640px;margin:auto;padding:12px 12px 80px}
 .isty button{border:2px solid var(--line);border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
 .isty button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
 .icons button.on{border-color:var(--acc)}
+.icons.emo button{font-size:22px;line-height:1}
 .hm{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:6px}
 .hm i{aspect-ratio:1;border-radius:3px;display:block}
 i.lg{width:12px;height:12px;border-radius:3px;display:inline-block}
@@ -218,6 +219,18 @@ const RAINBOW=['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#4f46e5','#a85
 const uid=()=>Math.random().toString(36).slice(2,9);
 const K='daily-routine-v1';
 const IC=[["muscle","💪","운동","Workout"],["run","🏃","달리기","Run"],["walk","🚶","걷기","Walk"],["bike","🚲","자전거","Bike"],["swim","🏊","수영","Swim"],["lotus","🧘","명상","Meditate"],["soccer","⚽","축구","Soccer"],["basket","🏀","농구","Basketball"],["book","📖","독서","Read"],["pencil","✏️","공부","Study"],["abc","🔤","영어","English"],["grad","🎓","자격증","Exam"],["brain","🧠","두뇌","Brain"],["laptop","💻","코딩","Code"],["brief","💼","일","Work"],["note","📓","일기","Journal"],["guitar","🎸","기타","Guitar"],["piano","🎹","피아노","Piano"],["music","🎵","음악","Music"],["paint","🎨","그림","Art"],["camera","📷","사진","Photo"],["drop","💧","물","Water"],["pill","💊","약","Pills"],["salad","🥗","식단","Diet"],["carrot","🥕","채소","Veggies"],["cook","🍳","요리","Cook"],["coffee","☕","커피","Coffee"],["beer","🍺","금주","No alcohol"],["nosmoke","🚭","금연","No smoking"],["sleep","😴","수면","Sleep"],["sun","☀️","아침","Morning"],["alarm","⏰","기상","Wake up"],["tooth","🦷","양치","Teeth"],["shower","🚿","샤워","Shower"],["broom","🧹","청소","Clean"],["house","🏠","집안일","Home"],["plant","🪴","식물","Plants"],["dog","🐶","산책","Dog"],["money","💰","저축","Save"],["phone","📞","연락","Call"],["nophone","📵","폰 끊기","No phone"],["pray","🙏","감사","Gratitude"],["heart","❤️","사랑","Love"],["cal","📅","계획","Plan"],["target","🎯","목표","Goal"],["check","✅","할 일","Task"],["trophy","🏆","도전","Challenge"],["fire","🔥","열정","Fire"],["star","⭐","별","Star"],["sparkle","✨","자기관리","Self-care"]];
+const seg=s=>typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[...s];
+const EMOJI=[
+['자주 쓰는','Popular',seg('💪🏃🚶🧘📖✏️📝💻🎸🎹🎨📷💧💊🥗🍎☕😴☀️🌙⏰🦷🚿🧹🏠🪴🐶💰📞📵🙏❤️🎯✅🏆🔥⭐✨')],
+['운동','Sports',seg('🏋️🤸🚴🏊🧗⛹️🤾🏌️🏄🥊🥋🎾⚽🏀⚾🏐🏈🏓🏸⛳🎿🛹🛼🧘🚣🏇🤺👟🎽⛰️')],
+['공부·일','Study & work',seg('📚📕📗📘📙📓📒📖✍️🖊️📐📏🧮🔬🔭🧪💡🗂️📅🗓️📌📎💼🖥️⌨️🖱️📱🧠🎓🏫🗣️🌐')],
+['음식','Food',seg('🍎🍌🍇🍓🍉🥑🥦🥕🌽🍅🥚🍳🥛🧃🍵☕🍚🍜🍣🥪🥙🌮🍕🍔🍟🍰🍫🍪🍺🍷🚰🥤')],
+['건강·생활','Health & life',seg('💊💉🩺🩹🦷🛌😴🛁🚿🧴🧼🪥🧺🧹🧽🧯🛒🧾💳💵🏦🚗🚌🚇🚲🗑️♻️🌱🧘‍♀️🫁🫀')],
+['취미','Hobbies',seg('🎸🎹🥁🎻🎺🎷🎤🎧🎬🎮🎲🧩🎨🖌️🧶🪡📷🎥🎭📺🎟️🎣🏕️⛺🌍✈️🧳🗺️🏖️🎯')],
+['자연','Nature',seg('🌱🌿🍀🌳🌲🌵🌸🌻🌷🌹🍁🌞🌙⭐🌈☁️🌧️❄️🌊🔥🐶🐱🐰🐻🐼🐥🐢🐠🦋🐝')],
+['마음','Feelings',seg('😀😄😊🙂😌😎🤩🥳😇🤗🤔😐😴🥱😤😭😡🥺❤️🧡💛💚💙💜🖤🤍💖✨🙏👍👏🤝')],
+['기호','Symbols',seg('✅☑️✔️❌⭕🔴🟠🟡🟢🔵🟣⚫⚪🟥🟧🟨🟩🟦🟪⬛⬜💯🔔⏰⏳⌛📈📉🚀🎉🎁🏅')],
+];
 const ICK={},EMO2K={'🇺🇸':'abc','✍️':'pencil'};IC.forEach(x=>{ICK[x[0]]=x;EMO2K[x[1]]=x[0]});
 const ISTY=[['3d','3D','fl3d'],['color','컬러','flcolor'],['flat','플랫','flflat'],['line','라인','ph'],['tile','타일','ph'],['emoji','이모지','']];
 let ICD={};
@@ -362,7 +375,7 @@ const D={
 '아래 내용을 복사해서 보관해':'Copy and keep the text below','지금 기록이 백업 내용으로 바뀌어.':'Your current records will be replaced by the backup.','불러오기':'Load',
 '진짜 전체 초기화?':'Really reset everything?','로그아웃할까?':'Sign out?','사진이 너무 커서 저장 못 했어. 더 작은 사진으로 해봐.':'That photo is too big to save. Try a smaller one.',
 '어떤 루틴부터 해볼까?':'Which routines do you want to start with?','골라두면 바로 오늘 목록에 들어가. 나중에 얼마든지 고칠 수 있어.':'Pick some and they go straight onto today. You can change them any time.',
-'아이콘 스타일':'Icon style','컬러':'Color','플랫':'Flat','라인':'Line','타일':'Tile','이모지':'Emoji','직접 만들래':'I\'ll make my own','YES':'Yes','NO':'No','언어':'Language','개인정보처리방침 · ':'Privacy policy · ',
+'아이콘 스타일':'Icon style','이모지':'Emoji','목록에 없으면 직접 넣기':'Not listed? Type your own','컬러':'Color','플랫':'Flat','라인':'Line','타일':'Tile','이모지':'Emoji','직접 만들래':'I\'ll make my own','YES':'Yes','NO':'No','언어':'Language','개인정보처리방침 · ':'Privacy policy · ',
 '회':'×','개':'pcs','분':'min','쪽':'pages','잔':'cups','세트':'sets','빼기':'Minus','더하기':'Plus','숫자 입력':'Enter number','먹기':'Take',
 };
 function tx(root){
@@ -691,14 +704,17 @@ function ask(msg,fn,sub){onYes=fn;sheet(`<h2 style="font-size:18px">${esc(msg)}<
 let F=null;
 function rForm(r){
   F=r?{...r,days:r.days?[...r.days]:null,slots:[...r.slots]}:{id:null,name:'',icon:'',ik:'',cat:'',time:'any',kind:'check',target:10,unit:'회',step:1,freq:'daily',days:null,per:3,slots:[''],end:'',timer:0,remind:'',color:COLORS[S.routines.length%COLORS.length]};
+  F.pick=F.icon?'emoji':'icon';F.ecat=0;
   drawForm();
 }
 function drawForm(){
   const n=F.slots.length,cats=[...new Set([...(S.cats||[]),...S.routines.map(r=>r.cat).filter(Boolean)])];
   sheet(`<h2 style="font-size:18px">${F.id?'루틴 수정':'새 루틴'}</h2>
   <label>이름</label><input id="fn" value="${esc(F.name)}" placeholder="예: 영어공부, 팔굽혀펴기">
-  <label>아이콘</label><div class="icons">${IC.map(x=>`<button class="${F.ik===x[0]&&!F.icon?'on':''}" data-a="fIk" data-x="${x[0]}" aria-label="${tr(x[2],x[3])}" title="${tr(x[2],x[3])}" style="background:${icBg(F.color)}">${icImg(x[0],F.color)}</button>`).join('')}<button class="${!F.ik&&!F.icon?'on':''}" data-a="fIk" data-x="" aria-label="아이콘 없음" style="font-size:10px;padding:0;letter-spacing:-.03em">없음</button></div>
-  <input id="fic" value="${esc(F.icon)}" maxlength="4" placeholder="직접 넣기 (이모지)" style="margin-top:6px">
+  <label>아이콘</label><div class="row" style="margin-bottom:8px"><button class="chip ${F.pick!=='emoji'?'on':''}" data-a="fPick" data-x="icon">아이콘</button><button class="chip ${F.pick==='emoji'?'on':''}" data-a="fPick" data-x="emoji">이모지</button></div>
+  ${F.pick==='emoji'?`<div class="row scroll" style="margin-bottom:6px">${EMOJI.map((c,j)=>`<button class="chip ${(F.ecat||0)===j?'on':''}" data-a="fEcat" data-x="${j}">${tr(c[0],c[1])}</button>`).join('')}</div>
+  <div class="icons emo">${EMOJI[F.ecat||0][2].filter(x=>x.trim()).map(e=>`<button class="${F.icon===e?'on':''}" data-a="fEmo" data-x="${e}" aria-label="${e}">${e}</button>`).join('')}</div>
+  <input id="fic" value="${esc(F.icon)}" maxlength="4" placeholder="목록에 없으면 직접 넣기" style="margin-top:6px">`:`<div class="icons">${IC.map(x=>`<button class="${F.ik===x[0]&&!F.icon?'on':''}" data-a="fIk" data-x="${x[0]}" aria-label="${tr(x[2],x[3])}" title="${tr(x[2],x[3])}" style="background:${icBg(F.color)}">${icImg(x[0],F.color)}</button>`).join('')}<button class="${!F.ik&&!F.icon?'on':''}" data-a="fIk" data-x="" aria-label="아이콘 없음" style="font-size:10px;padding:0;letter-spacing:-.03em">없음</button></div>`}
   <label>카테고리</label><input id="fcat" list="catl" value="${esc(F.cat)}" placeholder="예: 운동, 공부"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
   <label>시간대</label><div class="row" style="flex-wrap:wrap">${TIMES.map(([k,l])=>`<button class="chip ${F.time===k?'on':''}" data-a="fTime" data-x="${k}">${l}</button>`).join('')}</div>
   <label>체크 방식</label><div class="row"><button class="chip ${F.kind==='check'?'on':''}" data-a="fKind" data-x="check">했다/안 했다</button><button class="chip ${F.kind==='count'?'on':''}" data-a="fKind" data-x="count">숫자 목표</button></div>
@@ -753,6 +769,9 @@ const A={
   cntSet:(id,_,d)=>{const r=S.routines.find(r=>r.id===id);sheet(`<h2 style="font-size:18px">${esc(r.name)}</h2><label>${tr('오늘 한 양','Today')} (${esc(un(r.unit))}) · ${tr('목표','goal')} ${r.target}</label><input id="cvIn" inputmode="decimal" value="${val(r,d)}"><div class="row" style="margin-top:20px"><button class="btn g sp" data-a="close">취소</button><button class="btn sp" data-a="cntSave" data-x="${id}" data-z="${d}">저장</button></div>`);setTimeout(()=>{const e=$('#cvIn');e&&e.select()},50);return 1},
   cntSave:(id,_,d)=>{const v=parseFloat($('#cvIn').value);mut(d).n[id]=isNaN(v)?0:Math.max(0,v);save([sk(d)]);close()},
   catF:x=>{catF=x||''},
+  fPick:x=>{keepForm();F.pick=x;drawForm();return 1},
+  fEcat:x=>{keepForm();F.ecat=+x;drawForm();return 1},
+  fEmo:x=>{keepForm();F.icon=x;F.ik='';drawForm();return 1},
   fIk:x=>{keepForm();F.ik=x;F.icon='';drawForm();return 1},
   iconSt:x=>{S.set.icon=x;loadIcons();save(['core'])},
   fTime:x=>{keepForm();F.time=x;drawForm();return 1},
