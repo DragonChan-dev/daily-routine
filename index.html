@@ -146,7 +146,12 @@ i.lg{width:12px;height:12px;border-radius:3px;display:inline-block}
 .ring b{width:180px;height:180px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:44px;font-variant-numeric:tabular-nums}
 body.hasimg{background-size:cover;background-position:center;background-attachment:fixed}
 body.hasimg header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
-nav button{font-size:15px}
+nav button{font-size:clamp(12px,3.6vw,15px);white-space:nowrap;letter-spacing:-.02em;padding:0 2px}
+.top b{white-space:nowrap;font-size:clamp(17px,5.2vw,20px)}
+#sync{text-align:right;line-height:1.2}
+@media(max-width:400px){#sync{font-size:11px;max-width:84px}}
+.hm{max-width:620px}
+@media(min-width:700px){#ov{align-items:center}#sh{border-radius:20px;max-height:90vh}}
 .onb{display:grid;gap:8px}
 .onb button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--soft);border:2px solid transparent;min-height:60px}
 .onb button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
@@ -285,7 +290,7 @@ const D={
 '루틴':'Routines','휴식 취소':'Undo rest','휴식일':'Rest day','순서':'Reorder','전체':'All',
 '루틴이 없어.':'No routines.','일부':'Partly','실패':'Missed','휴식 · 주 N회 루틴은 실패 표시 없음':'Rest · weekly-goal routines never show as missed',
 '이 날 편집':'Edit this day','이전 달':'Previous month','다음 달':'Next month',
-'점은 루틴별 색이야. 꽉 찬 점 = 함, 빈 점 = 안 함. 오른쪽 위는 그날 기분. 날짜를 눌러봐.':'Each dot is a routine: filled = done, hollow = not done. Top right is your mood. Tap a date.',
+'점은 루틴별 색이야. 꽉 찬 점 = 함, 빈 점 = 안 함. 아래 얼굴은 그날 기분. 날짜를 눌러봐.':'Each dot is a routine: filled = done, hollow = not done. The face is your mood. Tap a date.',
 '지금 연속':'Current streak','최고 연속':'Best streak','총 완료':'Total','30일 합계':'30-day total',
 '최근 20주 기록':'Last 20 weeks','진할수록 많이 함':'Darker = more done','적게':'Less','많이':'More','휴식':'Rest',
 '이번 달 완료율':'This month','기록한 날':'Days logged','카테고리별 성공률':'By category','최근 30일 기분':'Mood, last 30 days',
@@ -473,7 +478,7 @@ function vToday(){
   return`<div class="dbar"><button class="ic" data-a="day" data-x="-1" aria-label="이전 날">‹</button><div class="d"><b>${fmt(V)}</b><span class="mute">${V===t?'오늘':V<t?'지난 날 · 기록 수정 가능':'앞으로의 날'}</span></div><button class="ic" data-a="day" data-x="1" aria-label="다음 날">›</button></div>
   ${V!==t?`<p style="text-align:center;margin:-4px 0 12px"><button class="small" data-a="day" data-x="0">오늘로 돌아가기</button></p>`:''}
   <div class="card"><div class="stats"><div><b>${dn}/${a.length}</b><span class="mute">오늘 완료</span></div><div><b>${streak()}${tr('일','d')}</b><span class="mute">연속 달성</span></div><div><b>${y.pct}%</b><span class="mute">1년 수행률</span></div></div><div class="prog"><i style="width:${pc}%"></i></div></div>
-  <div class="card ${rest?'rest':''}"><div class="row"><h2 class="sp">${rest?'휴식일 · 쉬어도 연속 안 끊겨':'루틴'}</h2>
+  <div class="card ${rest?'rest':''}"><div class="row" style="flex-wrap:wrap;row-gap:6px"><h2 class="sp" style="white-space:nowrap;margin:0;flex:1 0 auto">${rest?'휴식일 · 쉬어도 연속 안 끊겨':'루틴'}</h2>
   <button class="small" data-a="rest" data-z="${V}">${rest?'휴식 취소':'휴식일'}</button>
   <button class="small" data-a="reorder">${reorder?'완료':'순서'}</button>
   <button class="small" data-a="addR" style="background:var(--acc);color:#fff">+ 추가</button></div>
@@ -507,12 +512,12 @@ function vCal(){
     const d=`${calM}-${p2(i)}`,a=active(d),st=dayState(d),g=lg(d);
     const dots=a.map(r=>{const ok=isDone(r,d);return`<i style="width:7px;height:7px;border-radius:50%;background:${ok?r.color:'transparent'};border:1.5px solid ${r.color};opacity:${ok?1:.45}"></i>`}).join('');
     const bg=st==='full'?'color-mix(in srgb,var(--ok) 14%,var(--card))':st==='rest'?'color-mix(in srgb,var(--rest) 16%,var(--card))':'var(--card)';
-    cells+=`<button data-a="calDay" data-x="${d}" style="position:relative;background:${bg};border-radius:10px;min-height:58px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${d===calSel?'var(--acc)':d===t?'var(--line)':'transparent'}"><span style="font-size:13px;font-weight:${d===t?800:500}">${i}</span>${g.mood!=null?`<span style="position:absolute;top:1px;right:2px;font-size:11px">${MOODS[g.mood]}</span>`:''}<span style="display:flex;flex-wrap:wrap;gap:2px;justify-content:center">${dots}</span></button>`;
+    cells+=`<button data-a="calDay" data-x="${d}" style="position:relative;background:${bg};border-radius:10px;min-height:58px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${d===calSel?'var(--acc)':d===t?'var(--line)':'transparent'}"><span style="font-size:13px;font-weight:${d===t?800:500}">${i}</span><span style="display:flex;flex-wrap:wrap;gap:2px;justify-content:center">${dots}</span>${g.mood!=null?`<span style="font-size:12px;line-height:1">${MOODS[g.mood]}</span>`:''}</button>`;
   }
   const sel=calSel?`<div class="card"><div class="row"><h2 class="sp">${fmt(calSel)}${lg(calSel).rest?tr(' · 휴식일',' · rest day'):''}</h2><button class="small" data-a="goDay" data-x="${calSel}">이 날 편집</button></div>${rtList(calSel,true)}</div>${diaryCard(calSel,true)}${todoCard(calSel,true)}${vitWater(calSel,true)}`:'';
   return`<div class="card"><div class="row" style="margin-bottom:8px"><button class="ic" data-a="calM" data-x="-1" aria-label="이전 달">‹</button><b class="sp" style="text-align:center;font-size:18px">${tr(`${y}년 ${m}월`,`${MON[m-1]} ${y}`)}</b><button class="ic" data-a="calM" data-x="1" aria-label="다음 달">›</button></div>
   <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center">${[1,2,3,4,5,6,0].map(i=>`<span class="mute">${wd(i)}</span>`).join('')}${cells}</div>
-  <p class="mute" style="margin:10px 0 0">점은 루틴별 색이야. 꽉 찬 점 = 함, 빈 점 = 안 함. 오른쪽 위는 그날 기분. 날짜를 눌러봐.</p></div>
+  <p class="mute" style="margin:10px 0 0">점은 루틴별 색이야. 꽉 찬 점 = 함, 빈 점 = 안 함. 아래 얼굴은 그날 기분. 날짜를 눌러봐.</p></div>
   ${sel}${weekGrid(calSel||t)}`;
 }
 function lvColor(d){
@@ -662,7 +667,7 @@ function drawForm(){
   const n=F.slots.length,cats=[...new Set([...(S.cats||[]),...S.routines.map(r=>r.cat).filter(Boolean)])];
   sheet(`<h2 style="font-size:18px">${F.id?'루틴 수정':'새 루틴'}</h2>
   <label>이름</label><input id="fn" value="${esc(F.name)}" placeholder="예: 영어공부, 팔굽혀펴기">
-  <label>아이콘</label><div class="icons">${ICONS.map(c=>`<button class="${F.icon===c?'on':''}" data-a="fIcon" data-x="${c}" aria-label="아이콘 ${c}">${c}</button>`).join('')}<button class="${!F.icon?'on':''}" data-a="fIcon" data-x="" aria-label="아이콘 없음" style="font-size:12px">없음</button></div>
+  <label>아이콘</label><div class="icons">${ICONS.map(c=>`<button class="${F.icon===c?'on':''}" data-a="fIcon" data-x="${c}" aria-label="아이콘 ${c}">${c}</button>`).join('')}<button class="${!F.icon?'on':''}" data-a="fIcon" data-x="" aria-label="아이콘 없음" style="font-size:10px;padding:0;letter-spacing:-.03em">없음</button></div>
   <input id="fic" value="${esc(F.icon)}" maxlength="4" placeholder="직접 넣기 (이모지)" style="margin-top:6px">
   <label>카테고리</label><input id="fcat" list="catl" value="${esc(F.cat)}" placeholder="예: 운동, 공부"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
   <label>시간대</label><div class="row" style="flex-wrap:wrap">${TIMES.map(([k,l])=>`<button class="chip ${F.time===k?'on':''}" data-a="fTime" data-x="${k}">${l}</button>`).join('')}</div>
