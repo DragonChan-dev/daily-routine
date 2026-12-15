@@ -35,11 +35,12 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0}
 <tr><th>언제</th><th>무엇을</th></tr>
 <tr><td>구글로 로그인할 때</td><td>구글 계정 이메일, 이름, 프로필 사진 주소, 구글이 주는 고유 ID</td></tr>
 <tr><td>앱을 쓸 때 직접 입력한 것</td><td>루틴과 체크 기록, 숫자 기록, 할 일, 기분과 한 줄 일기, 메모, 물·비타민 기록, 키·몸무게·근육량, 만다라트, 화면 설정</td></tr>
+<tr><td>친구 기능을 켤 때</td><td>친구에게 보일 이름, 프로필 아이콘·색, 친구 코드, 친구 목록, 보내고 받은 친구 요청과 응원. 공개를 켜 두면 오늘 완료 수, 연속 일수, 이번 주 달성률(숫자만)</td></tr>
 </table>
 <p>로그인하지 않고 쓰면 위 기록은 서버로 보내지 않고 그 기기 브라우저에만 저장됩니다. 배경 사진과 알림을 보낸 기록은 로그인해도 기기에만 저장됩니다.</p>
 
 <h2>2. 쓰는 목적</h2>
-<p>로그인한 사람을 알아보고, 그 사람의 기록을 저장해서 다른 기기에서도 같은 기록을 보여주는 데만 씁니다.</p>
+<p>로그인한 사람을 알아보고, 그 사람의 기록을 저장해서 다른 기기에서도 같은 기록을 보여주는 데 씁니다. 친구 기능을 켠 경우에는 친구로 맺은 사람에게 이름·아이콘과 숫자 요약을 보여주고, 친구 요청과 응원을 전달하는 데 씁니다. 루틴 이름, 일기, 메모, 신체 기록은 친구에게도 보이지 않습니다. 친구 코드를 아는 로그인 사용자는 이름과 아이콘을 볼 수 있고, 숫자 요약은 공개를 끄면 보이지 않습니다.</p>
 
 <h2>3. 보관 장소 (국외 이전)</h2>
 <p>로그인한 사용자의 기록은 Google LLC의 Firebase(Cloud Firestore)에 저장됩니다. 서버는 미국에 있고, 사용자가 기록을 저장할 때마다 인터넷으로 전송됩니다. 저장된 기록은 본인 계정으로만 읽고 쓸 수 있게 보안 규칙을 걸어두었습니다.</p>
@@ -49,7 +50,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0}
 </table>
 
 <h2>4. 보유 기간과 삭제</h2>
-<p>사용자가 지우기 전까지 보관합니다. 앱의 설정 → "계정과 데이터 전부 삭제"를 누르면 서버와 기기에 있는 기록이 바로 지워지고 계정 연결도 끊깁니다. 루틴 하나만 지우면 그 루틴의 기록도 함께 지워집니다.</p>
+<p>사용자가 지우기 전까지 보관합니다. 앱의 설정 → "계정과 데이터 전부 삭제"를 누르면 서버와 기기에 있는 기록과 친구 프로필이 바로 지워지고 계정 연결도 끊깁니다. 루틴 하나만 지우면 그 루틴의 기록도 함께 지워집니다.</p>
 
 <h2>5. 사용자의 권리</h2>
 <p>언제든 자기 기록을 보거나, 고치거나, 지울 수 있고 처리를 멈추라고 요청할 수 있습니다. 앱 안에서 직접 하거나 아래 이메일로 요청하면 됩니다. 설정의 "백업 복사"로 자기 기록 전체를 받아 갈 수도 있습니다.</p>
@@ -72,6 +73,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0}
 <p class="mute">Effective December 15, 2026</p>
 <p>Daily Routine ("the app") uses personal data only to save your routine records and sync them across your devices. It has no ads or analytics, and never sells or shares your data.</p>
 <h2>What we store</h2>
+<p>If you turn on Friends: your display name, avatar, friend code, friend list, friend requests and cheers, and (if sharing is on) today's completed count, streak and weekly percentage. Routine names, journal, memos and body data are never shared.</p>
 <p>When you sign in with Google: your email, name, profile photo URL and Google user ID. When you use the app: the routines, check-ins, numbers, to-dos, mood and journal notes, memos, water and vitamin logs, height/weight/muscle mass, mandalart and display settings you enter. If you use the app without signing in, these stay only in your browser. Background photos and reminder logs always stay on your device.</p>
 <h2>Where it is stored</h2>
 <p>Signed-in data is stored in Google Firebase (Cloud Firestore) on servers in the United States. Security rules let only your own account read or write your data.</p>
